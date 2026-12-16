@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import hmac
 import html
 
 import pandas as pd
@@ -67,48 +66,6 @@ def _section(eyebrow: str, title: str, subtitle: str | None = None) -> None:
 
 def _footer() -> None:
     _html('<div class="ten-footer">Powered by TEN Capital Network</div>')
-
-
-def _require_access() -> None:
-    """Shared-password gate for hosted deployments.
-
-    When hosted with a live API key and no APP_PASSWORD, the app refuses to run.
-    Otherwise anyone who has the public URL could spend the API credit.
-    """
-    if not settings.app_password:
-        if settings.hosted and not settings.demo_mode:
-            _brand()
-            with st.container(key="card-setup"):
-                _html('<div class="ten-eyebrow">Setup required</div>' + _title_html()
-                      + '<p class="ten-lede">The analyzer is locked because this deployment has an Anthropic API '
-                        "key but no access password. Without one, anyone with the link could run analyses on "
-                        "your API credit.</p>")
-                st.markdown(
-                    "**To unlock it:** in Railway, open this service → **Variables** → **New Variable**, "
-                    "add `APP_PASSWORD` with a password of your choice, and save. The app restarts in about a "
-                    "minute and shows a sign-in box; after signing in you get the upload page."
-                )
-            _footer()
-            st.stop()
-        return
-    if st.session_state.get("_authenticated"):
-        return
-    _brand()
-    with st.container(key="card-login"):
-        _html('<div class="ten-eyebrow">Restricted access</div>' + _title_html()
-              + '<p class="ten-lede">Enter the shared password to use the analyzer.</p>')
-        with st.form("login", border=False):
-            supplied = st.text_input("Password", type="password")
-            if st.form_submit_button("Sign in", type="primary", width="stretch"):
-                if hmac.compare_digest(supplied.encode(), settings.app_password.encode()):
-                    st.session_state["_authenticated"] = True
-                    st.rerun()
-                st.error("Incorrect password.")
-    _footer()
-    st.stop()
-
-
-_require_access()
 
 
 @st.cache_resource

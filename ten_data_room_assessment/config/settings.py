@@ -61,10 +61,7 @@ class Settings:
     use_server_fallback: bool = True
     force_demo_mode: bool = False
 
-    # --- Access control ----------------------------------------------------
-    # Shared password for the web UI (APP_PASSWORD). Kept out of repr so it never
-    # shows up in logs or tracebacks.
-    app_password: str = field(default="", repr=False)
+    # --- Hosting -------------------------------------------------------------
     # True when running on a hosted platform (Railway sets RAILWAY_ENVIRONMENT).
     hosted: bool = False
 
@@ -131,7 +128,6 @@ def get_settings() -> Settings:
         use_structured_outputs=_env_bool("ANTHROPIC_STRUCTURED_OUTPUTS", True),
         use_server_fallback=_env_bool("ANTHROPIC_SERVER_FALLBACK", True),
         force_demo_mode=_env_bool("DEMO_MODE", False),
-        app_password=os.getenv("APP_PASSWORD", "").strip(),
         hosted=bool(os.getenv("RAILWAY_ENVIRONMENT", "").strip()) or _env_bool("HOSTED", False),
         resend_api_key=os.getenv("RESEND_API_KEY", "").strip(),
         email_enabled=_env_bool("EMAIL_NOTIFICATIONS", True),

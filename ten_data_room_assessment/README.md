@@ -226,13 +226,12 @@ build the app".
    | Variable | Value |
    |---|---|
    | `ANTHROPIC_API_KEY` | your Console key (`sk-ant-...`) |
-   | `APP_PASSWORD` | a shared password for the web UI |
 
    Any other `.env.example` setting can be added the same way, e.g. `ANTHROPIC_EFFORT`.
 
-**Access control.** A public URL with your API key behind it lets anyone spend your credit. When the app
-runs hosted (Railway sets `RAILWAY_ENVIRONMENT`; the Dockerfile sets `HOSTED=true`) with a live key, it
-refuses to start the workflow until `APP_PASSWORD` is set. Users then sign in with that password.
+**Access.** The app has no sign-in: anyone with the URL can upload documents and run analyses on your API
+key, and each completed run is emailed to `NOTIFY_EMAIL_TO`. A monthly spend limit in the Claude Console caps
+the cost.
 
 **Notes**
 - The Railway filesystem is ephemeral. Reports are downloaded from the browser and are not kept on the
