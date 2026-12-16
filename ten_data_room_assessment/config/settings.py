@@ -76,7 +76,7 @@ class Settings:
     email_timeout_seconds: float = 30.0
 
     # --- Document handling -------------------------------------------------
-    max_file_size_mb: int = 50
+    max_file_size_mb: int = 300
     max_supporting_documents: int = 15
     max_prompt_characters: int = 600_000
     max_images: int = 20
@@ -142,7 +142,7 @@ def get_settings() -> Settings:
         email_demo_runs=_env_bool("EMAIL_DEMO_RUNS", False),
         email_attach_json=_env_bool("EMAIL_ATTACH_JSON", True),
         email_timeout_seconds=_env_float("EMAIL_TIMEOUT_SECONDS", 30.0),
-        max_file_size_mb=_env_int("MAX_FILE_SIZE_MB", 50),
+        max_file_size_mb=_env_int("MAX_FILE_SIZE_MB", 300),
         max_supporting_documents=_env_int("MAX_SUPPORTING_DOCUMENTS", 15),
         max_prompt_characters=_env_int("MAX_PROMPT_CHARACTERS", 600_000),
         max_images=_env_int("MAX_VISION_IMAGES", 20),

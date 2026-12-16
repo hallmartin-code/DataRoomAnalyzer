@@ -160,7 +160,7 @@ See `.env.example` for every option. The key ones:
 | `AI_VALIDATION_MAX_ATTEMPTS` | `3` | Bounded retries for malformed AI responses |
 | `ANTHROPIC_STRUCTURED_OUTPUTS` | `true` | Constrains output to the JSON schema; turns itself off if the API rejects it |
 | `ANTHROPIC_SERVER_FALLBACK` | `true` | If the model declines, re-runs the request on a fallback model; turns itself off if rejected |
-| `MAX_FILE_SIZE_MB` | `50` | Per-file upload limit |
+| `MAX_FILE_SIZE_MB` | `300` | Per-file upload limit (keep `server.maxUploadSize` in `.streamlit/config.toml` equal) |
 | `MAX_PROMPT_CHARACTERS` | `600000` | Text budget sent to the AI; anything over it is reported as truncated, never silently dropped |
 | `MAX_VISION_IMAGES` | `20` | Image-based slides sent for visual analysis |
 | `STORE_UPLOADS` | `false` | Persist uploads to `output/uploads/` |

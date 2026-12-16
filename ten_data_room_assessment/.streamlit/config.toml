@@ -1,6 +1,6 @@
 [server]
 # Streamlit's own upload cap (MB). Keep in step with MAX_FILE_SIZE_MB, which the app also enforces.
-maxUploadSize = 50
+maxUploadSize = 300
 # Serve ./static (public assets such as the favicon) at /app/static/
 enableStaticServing = true
 
