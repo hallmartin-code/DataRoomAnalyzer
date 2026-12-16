@@ -70,6 +70,39 @@ def truncate_words(text: str | None, max_words: int) -> str:
     return clipped.rstrip(",;:-") + "…"
 
 
+def whole_sentences(text: str | None, max_words: int) -> str:
+    """Shorten text by dropping whole trailing sentences only; never cut inside a sentence.
+
+    If even the first sentence is longer than ``max_words`` it is kept whole: a complete thought that runs
+    long is better than a clipped one. Callers that must guarantee a hard limit use ``truncate_words``.
+    """
+    text = " ".join((text or "").split())
+    if word_count(text) <= max_words:
+        return text
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", text)
+    kept: list[str] = []
+    for sentence in sentences:
+        if kept and word_count(" ".join(kept + [sentence])) > max_words:
+            break
+        kept.append(sentence)
+    return " ".join(kept)
+
+
+def number_ranges(numbers: list[int]) -> str:
+    """Compact a list of page numbers: [1, 2, 3, 7, 9, 10] -> "1-3, 7, 9-10"."""
+    ordered = sorted(set(numbers))
+    parts: list[str] = []
+    start = prev = None
+    for n in ordered + [None]:  # sentinel flushes the last run
+        if start is not None and (n is None or n != prev + 1):
+            parts.append(str(start) if start == prev else f"{start}-{prev}")
+            start = None
+        if n is not None and start is None:
+            start = n
+        prev = n
+    return ", ".join(parts)
+
+
 def fit_sentences(text: str | None, max_words: int) -> str:
     """Keep whole sentences up to ``max_words``; fall back to word truncation."""
     text = " ".join((text or "").split())

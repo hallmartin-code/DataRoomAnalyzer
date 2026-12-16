@@ -40,7 +40,7 @@ def test_image_only_pdf_page_is_rendered_for_vision(samples, settings):
     image_pages = [img.page_number for img in doc.images]
     assert image_pages == [4]  # the chart image inserted after slide 3
     assert doc.pages[3].is_low_text
-    assert doc.images[0].media_type == "image/png" and len(doc.images[0].data_base64) > 1000
+    assert doc.images[0].media_type == "image/jpeg" and len(doc.images[0].data_base64) > 1000
     assert any("visual analysis" in w for w in doc.warnings)
 
 

@@ -1,25 +1,23 @@
 """PowerPoint extraction (PPTX via python-pptx; legacy PPT via optional LibreOffice conversion)."""
 from __future__ import annotations
 
-import base64
 import io
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE, PP_PLACEHOLDER
 from pptx.exc import PackageNotFoundError
 
+from src.image_utils import encode_bytes_for_vision
 from src.models import ExtractedDocument, PageContent, PageImage
-from src.utils import clean_text, find_financial_lines, find_libreoffice, get_logger
+from src.utils import clean_text, find_financial_lines, find_libreoffice, get_logger, number_ranges as _ranges
 from src.validators import CorruptedDocumentError, MissingDependencyError, PasswordProtectedError
 
 log = get_logger(__name__)
 
-MAX_IMAGE_EDGE = 1400
 CONVERSION_TIMEOUT_SECONDS = 120
 
 
@@ -29,19 +27,6 @@ def _iter_shapes(shapes):
             yield from _iter_shapes(shape.shapes)
         else:
             yield shape
-
-
-def _image_to_png_b64(blob: bytes) -> str | None:
-    """Normalize an embedded picture to a bounded-size PNG. Returns None if unreadable (e.g. EMF/WMF)."""
-    try:
-        with Image.open(io.BytesIO(blob)) as img:
-            img = img.convert("RGB")
-            img.thumbnail((MAX_IMAGE_EDGE, MAX_IMAGE_EDGE))
-            buffer = io.BytesIO()
-            img.save(buffer, format="PNG", optimize=True)
-            return base64.standard_b64encode(buffer.getvalue()).decode("ascii")
-    except Exception:  # noqa: BLE001 - unsupported vector formats are skipped
-        return None
 
 
 def extract_pptx(
@@ -128,20 +113,28 @@ def extract_pptx(
         if is_low_text and pictures and len(images) < image_budget:
             # Send the largest picture on a text-poor slide for visual analysis.
             _, blob = max(pictures, key=lambda p: p[0])
-            encoded = _image_to_png_b64(blob)
+            encoded = encode_bytes_for_vision(blob)
             if encoded:
-                images.append(PageImage(page_number=index, media_type="image/png", data_base64=encoded))
+                images.append(PageImage(page_number=index, media_type="image/jpeg", data_base64=encoded))
             else:
                 skipped_vector_images += 1
 
     if not pages:
         raise CorruptedDocumentError(f"'{filename}' contains no slides.")
     visual = [p.page_number for p in pages if p.is_low_text and p.image_count]
+    omissions: list[str] = []
     if visual:
         warnings.append(
             f"'{filename}': {len(visual)} image-based slide(s) with little extractable text; "
             f"{len(images)} sent for visual analysis."
         )
+        sent = {img.page_number for img in images}
+        unseen = [n for n in visual if n not in sent]
+        if unseen:
+            omissions.append(
+                f"'{filename}': image-based slide(s) {_ranges(unseen)} were not analyzed (image limit reached "
+                "or unreadable image format)."
+            )
     blank = [p.page_number for p in pages if not p.text and not p.image_count]
     if blank:
         warnings.append(f"'{filename}': slide(s) {', '.join(map(str, blank))} contain no readable content.")
@@ -160,6 +153,7 @@ def extract_pptx(
         images=images,
         financial_figures=find_financial_lines("\n".join(all_text)),
         warnings=warnings,
+        omissions=omissions,
     )
 
 
@@ -182,16 +176,23 @@ def _chart_summary(chart) -> str:
 
 
 def convert_ppt_to_pptx(data: bytes, filename: str, libreoffice_path: str = "") -> bytes:
-    """Convert a legacy .ppt file to .pptx with LibreOffice. Temporary files are always deleted."""
+    """Convert a legacy .ppt file to .pptx with LibreOffice."""
+    return convert_with_libreoffice(data, filename, "ppt", "pptx", libreoffice_path)
+
+
+def convert_with_libreoffice(
+    data: bytes, filename: str, source_ext: str, target_ext: str, libreoffice_path: str = ""
+) -> bytes:
+    """Convert a legacy Office file (e.g. .ppt, .doc) with LibreOffice. Temporary files are always deleted."""
     soffice = find_libreoffice(libreoffice_path)
     if not soffice:
         raise MissingDependencyError(
-            "Legacy .ppt files require LibreOffice, which was not found. Install LibreOffice, "
-            "set LIBREOFFICE_PATH in .env, or re-save the file as .pptx or .pdf."
+            f"Legacy .{source_ext} files require LibreOffice, which was not found. Install LibreOffice, "
+            f"set LIBREOFFICE_PATH in .env, or re-save the file as .{target_ext} or .pdf."
         )
-    workdir = Path(tempfile.mkdtemp(prefix="ten_ppt_"))
+    workdir = Path(tempfile.mkdtemp(prefix="ten_convert_"))
     try:
-        source = workdir / "input.ppt"
+        source = workdir / f"input.{source_ext}"
         source.write_bytes(data)
         profile_dir = (workdir / "lo_profile").as_uri()
         try:
@@ -202,7 +203,7 @@ def convert_ppt_to_pptx(data: bytes, filename: str, libreoffice_path: str = "") 
                     "--headless",
                     "--norestore",
                     "--convert-to",
-                    "pptx",
+                    target_ext,
                     "--outdir",
                     str(workdir),
                     str(source),
@@ -215,7 +216,7 @@ def convert_ppt_to_pptx(data: bytes, filename: str, libreoffice_path: str = "") 
             raise CorruptedDocumentError(f"Converting '{filename}' timed out.") from exc
         except subprocess.CalledProcessError as exc:
             raise CorruptedDocumentError(f"LibreOffice could not convert '{filename}'.") from exc
-        converted = workdir / "input.pptx"
+        converted = workdir / f"input.{target_ext}"
         if not converted.exists():
             raise CorruptedDocumentError(f"LibreOffice could not convert '{filename}'.")
         return converted.read_bytes()

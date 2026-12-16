@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -26,7 +27,7 @@ from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Tabl
 from config.settings import Settings
 from src.models import FindingType, FundraisingAssessment, InvestmentCategory, Priority
 from src.scoring_engine import Framework, display_score
-from src.utils import fit_sentences, output_paths, truncate_words
+from src.utils import output_paths, truncate_words, whole_sentences
 from src.validators import LayoutOverflowError
 
 # --- TEN Capital brand palette ---------------------------------------------
@@ -55,14 +56,31 @@ FOOTER_CENTER = "Confidential — Fundraising Readiness Assessment"
 FOOTER_DISCLAIMER = "Assessment based on submitted materials; not independent verification or investment advice."
 
 # Narrative limits (words) per compaction level; typography never changes.
+# Soft levels only drop WHOLE sentences (the AI is asked for complete, short sentences), so a finding is never
+# cut mid-fact. Hard levels cut words with an ellipsis and are a last resort before failing the one-page rule.
+# Red-flag details and snapshot values are the last things shortened: they carry the facts a reader acts on.
+_BASE = {"mismatch": 0, "gaps": 1, "open_list": False, "sources": True, "legend": True, "gap": 9}
 COMPACTION = [
-    {"exec": 40, "detail": 22, "rationale": 16, "material": 8, "mismatch": 32, "snapshot": 7},
-    {"exec": 40, "detail": 18, "rationale": 13, "material": 7, "mismatch": 24, "snapshot": 6},
-    {"exec": 38, "detail": 14, "rationale": 11, "material": 7, "mismatch": 0, "snapshot": 6},
-    {"exec": 36, "detail": 10, "rationale": 9, "material": 6, "mismatch": 0, "snapshot": 5},
-    {"exec": 34, "detail": 7, "rationale": 7, "material": 5, "mismatch": 0, "snapshot": 5},
-    {"exec": 32, "detail": 0, "rationale": 6, "material": 5, "mismatch": 0, "snapshot": 4},
+    {**_BASE, "exec": 40, "strength": 30, "flag": 30, "rationale": 22, "material": 12, "mismatch": 32,
+     "snapshot": 16, "gaps": 2, "open_list": True},
+    {**_BASE, "exec": 40, "strength": 20, "flag": 30, "rationale": 18, "material": 12, "snapshot": 16,
+     "open_list": True},
+    {**_BASE, "exec": 36, "strength": 12, "flag": 30, "rationale": 14, "material": 10, "snapshot": 14},
+    {**_BASE, "exec": 32, "strength": 0, "flag": 30, "rationale": 10, "material": 8, "snapshot": 12, "legend": False},
+    {**_BASE, "exec": 30, "strength": 0, "flag": 30, "rationale": 8, "material": 8, "snapshot": 12, "sources": False,
+     "legend": False, "gap": 6},
+    {**_BASE, "exec": 28, "strength": 0, "flag": 30, "rationale": 0, "material": 8, "snapshot": 12, "sources": False,
+     "legend": False, "gap": 5},
+    {**_BASE, "exec": 30, "strength": 0, "flag": 24, "rationale": 0, "material": 7, "snapshot": 12, "sources": False,
+     "legend": False, "gap": 5, "hard": True},
+    {**_BASE, "exec": 26, "strength": 0, "flag": 16, "rationale": 0, "material": 5, "snapshot": 10, "sources": False,
+     "legend": False, "gap": 4, "hard": True},
 ]
+
+
+def _fit(text: str | None, words: int, limits: dict) -> str:
+    """Shorten to the level's word limit: whole sentences on soft levels, word-cut on hard levels."""
+    return truncate_words(text, words) if limits.get("hard") else whole_sentences(text, words)
 
 
 @dataclass
@@ -143,9 +161,11 @@ def _bar(percentage: float, level: str, width: float = 118, height: float = 6.5)
     return drawing
 
 
-def _not_disclosed(value: str | None, max_words: int) -> str:
+def _not_disclosed(value: str | None, max_words: int, limits: dict | None = None) -> str:
     cleaned = (value or "").strip("•▪◦‣-–—* \t")
-    return truncate_words(cleaned, max_words) if cleaned else "Not disclosed"
+    if not cleaned:
+        return "Not disclosed"
+    return _fit(cleaned, max_words, limits) if limits is not None else truncate_words(cleaned, max_words)
 
 
 # ---------------------------------------------------------------------------
@@ -187,12 +207,47 @@ def _header(a: FundraisingAssessment, framework: Framework, settings: Settings, 
     return [table, Spacer(1, 5)]
 
 
-def _banners(a: FundraisingAssessment, styles) -> list:
+def _source_note(entry) -> str:
+    """Short citation such as 'Pitch_Deck p. 12' or 'Deck p. 12 vs Term Sheet §2'."""
+    document = re.sub(r"\.(pdf|pptx?|xlsx?|xlsm|docx?|csv|txt|md|png|jpe?g|webp|tiff?)\b", "",
+                      (entry.source_document or "").strip(), flags=re.IGNORECASE)
+    if not document:
+        return ""
+
+    def place(loc: str) -> str:
+        loc = loc.strip()
+        return f"p. {loc}" if loc.isdigit() else loc
+
+    location = (entry.source_page_or_slide or "").strip()
+    documents = [d.strip() for d in re.split(r"\s+vs\.?\s+|;", document) if d.strip()]
+    locations = [loc for loc in re.split(r"\s+vs\.?\s+|;", location) if loc.strip()]
+    if len(documents) > 1 and len(locations) == len(documents):  # pair each conflicting source with its location
+        text = " vs ".join(f"{d} {place(loc)}" for d, loc in zip(documents, locations))
+    else:
+        text = f"{document} {place(location)}".strip()
+    return truncate_words(text, 14)
+
+
+def _reading_gap_banner(a: FundraisingAssessment, limits: dict) -> str | None:
+    gaps = a.reading_gaps
+    if not gaps:
+        return None
+    shown = [truncate_words(g.rstrip("."), 18) for g in gaps[: limits.get("gaps", 1)]]
+    more = f" (+{len(gaps) - len(shown)} more in the JSON export)" if len(gaps) > len(shown) else ""
+    noun = "item was" if len(gaps) == 1 else "items were"
+    return (f"<b>Not everything was read.</b> {len(gaps)} uploaded {noun} not fully analyzed, so related scores "
+            f"may understate the evidence: " + escape("; ".join(shown)) + more + ".")
+
+
+def _banners(a: FundraisingAssessment, styles, limits: dict | None = None) -> list:
     messages = []
     if a.metadata.demo_mode:
         messages.append((AMBER, "<b>DEMONSTRATION MODE.</b> Generated with keyword heuristics, not AI analysis. Not for client use."))
     if a.assessment_scope.scope_type == "preliminary_pitch_deck":
         messages.append((CORAL, "<b>Preliminary pitch-deck-based assessment.</b> No supporting data room documents were provided."))
+    gap_text = _reading_gap_banner(a, limits or COMPACTION[0])
+    if gap_text:
+        messages.append((AMBER, gap_text))
     flow = []
     for accent, text in messages:
         t = Table([[Paragraph(text, styles["banner"])]], colWidths=[CONTENT_WIDTH])
@@ -227,7 +282,7 @@ def _snapshot(a: FundraisingAssessment, styles, limits) -> list:
         (traction_label, traction),
         ("Cash runway", info.cash_runway.value),
     ]
-    row = [[_p(label, styles["label"]), _p(_not_disclosed(value, words), styles["value"])] for label, value in cells]
+    row = [[_p(label, styles["label"]), _p(_not_disclosed(value, words, limits), styles["value"])] for label, value in cells]
     gap = 4
     width = (CONTENT_WIDTH - gap * 4) / 5
     data = [[]]
@@ -253,7 +308,7 @@ def _snapshot(a: FundraisingAssessment, styles, limits) -> list:
         style.append(("LEFTPADDING", (col, 0), (col, 0), 0))
         style.append(("RIGHTPADDING", (col, 0), (col, 0), 0))
     table.setStyle(TableStyle(style))
-    return [_section_header(1, "Investment snapshot", styles), Spacer(1, 4), table, Spacer(1, 9)]
+    return [_section_header(1, "Investment snapshot", styles), Spacer(1, 4), table, Spacer(1, limits["gap"])]
 
 
 def _score_and_coverage(a: FundraisingAssessment, framework: Framework, styles, limits) -> list:
@@ -261,21 +316,30 @@ def _score_and_coverage(a: FundraisingAssessment, framework: Framework, styles, 
     right_width = CONTENT_WIDTH - left_width - 0.22 * inch
 
     # Left: score + scorecard ---------------------------------------------
-    chip = Table([[_p(a.readiness_classification.upper(), styles["chip"])]])
+    blocked = bool(a.blocking_items)
+    chip_style = ParagraphStyle("chip_b", parent=styles["chip"], textColor=WHITE) if blocked else styles["chip"]
+    chip = Table([[_p(a.readiness_classification.upper(), chip_style)]])
     chip.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), CTA),
+        ("BACKGROUND", (0, 0), (-1, -1), CORAL if blocked else CTA),
         ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
         ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
     ]))
     score_text = Paragraph(
         f"{display_score(a.overall_score)}<font size=11 color='#7A7A7A'>&nbsp;/ 100</font>", styles["score"]
     )
-    scope_lines = [chip, Spacer(1, 3), _p(a.assessment_scope.label, styles["small"])]
-    if a.critical_gaps:
-        scope_lines.append(Paragraph(
-            f"<font color='#ED5644'><b>{len(a.critical_gaps)} critical gap{'s' if len(a.critical_gaps) != 1 else ''}</b></font> flagged",
-            styles["small"],
-        ))
+    scope_lines = [chip, Spacer(1, 3)]
+    if a.assessment_scope.scope_type != "preliminary_pitch_deck":  # the preliminary banner already says so
+        scope_lines.append(_p(a.assessment_scope.label, styles["small"]))
+    if blocked:
+        capped = (f"Capped from {display_score(a.uncapped_score)} until resolved. "
+                  if a.uncapped_score is not None else "")
+        if limits["open_list"]:
+            shown = a.blocking_items[:3]
+            more = f" +{len(a.blocking_items) - 3} more" if len(a.blocking_items) > 3 else ""
+            detail = escape("; ".join(shown)) + more
+        else:
+            detail = "see red flags and checklist."
+        scope_lines.append(Paragraph(f"<font color='#ED5644'><b>{capped}Open:</b></font> {detail}", styles["small"]))
     head = Table([[score_text, scope_lines]], colWidths=[1.12 * inch, left_width - 1.12 * inch])
     head.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
@@ -304,7 +368,7 @@ def _score_and_coverage(a: FundraisingAssessment, framework: Framework, styles, 
         "not a prediction of investment success.",
         styles["small"],
     )
-    left = [head, Spacer(1, 3), scorecard, Spacer(1, 3), legend]
+    left = [head, Spacer(1, 3), scorecard] + ([Spacer(1, 3), legend] if limits["legend"] else [])
 
     # Right: data room coverage --------------------------------------------
     c = a.coverage_summary
@@ -321,6 +385,8 @@ def _score_and_coverage(a: FundraisingAssessment, framework: Framework, styles, 
         ("Not evidenced", not_ev),
         ("Additional docs recommended", f"~{c.additional_documents_recommended}"),
     ]
+    if a.reading_gaps:
+        pairs.append(("Not fully analyzed", f"{len(a.reading_gaps)} item{'s' if len(a.reading_gaps) != 1 else ''} (see note)"))
     cov_rows = [[_p(k, styles["body"]), Paragraph(escape(v), ParagraphStyle("cv", parent=styles["body_bold"], alignment=TA_RIGHT))] for k, v in pairs]
     coverage = Table(cov_rows, colWidths=[right_width * 0.5, right_width * 0.5])
     coverage.setStyle(TableStyle([
@@ -331,7 +397,7 @@ def _score_and_coverage(a: FundraisingAssessment, framework: Framework, styles, 
     ]))
     right = [coverage]
     if limits["mismatch"] and c.largest_mismatch:
-        right += [Spacer(1, 4), _p(truncate_words(c.largest_mismatch, limits["mismatch"]), styles["small"])]
+        right += [Spacer(1, 4), _p(_fit(c.largest_mismatch, limits["mismatch"], limits), styles["small"])]
 
     header_row = [
         _section_header(2, "Fundraising readiness score", styles, left_width),
@@ -347,21 +413,25 @@ def _score_and_coverage(a: FundraisingAssessment, framework: Framework, styles, 
         ("LEFTPADDING", (1, 0), (1, -1), 0.22 * inch),
         ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, 0), 4),
     ]))
-    return [grid, Spacer(1, 9)]
+    return [grid, Spacer(1, limits["gap"])]
 
 
 def _findings(a: FundraisingAssessment, styles, limits) -> list:
     col_width = (CONTENT_WIDTH - 0.22 * inch) / 2
 
-    def items(entries, marker_color, tag_fn=None):
+    def items(entries, marker_color, detail_words, tag_fn=None):
         if not entries:
             return [_p("None identified from the submitted materials.", styles["small"])]
         flow = []
         for entry in entries:
             tag = tag_fn(entry) if tag_fn else ""
-            text = f"<font color='{marker_color}'>&#9632;</font>&nbsp; <b>{escape(truncate_words(entry.title, 7))}</b>{tag}"
-            if limits["detail"]:
-                text += f"<br/>{escape(truncate_words(entry.detail, limits['detail']))}"
+            title = truncate_words(entry.title, 9) if limits.get("hard") else entry.title
+            text = f"<font color='{marker_color}'>&#9632;</font>&nbsp; <b>{escape(title)}</b>{tag}"
+            if detail_words:
+                text += f"<br/>{escape(_fit(entry.detail, detail_words, limits))}"
+                source = _source_note(entry) if limits["sources"] else ""
+                if source:
+                    text += f" <font color='#7A7A7A' size=6.6>[{escape(source)}]</font>"
             flow += [Paragraph(text, styles["body"]), Spacer(1, 2.5)]
         return flow
 
@@ -369,8 +439,8 @@ def _findings(a: FundraisingAssessment, styles, limits) -> list:
         label = "confirmed finding" if flag.finding_type == FindingType.CONFIRMED_ADVERSE_FINDING else "information gap"
         return f" <font color='#7A7A7A' size=6.8>({label})</font>"
 
-    strengths = items(a.investor_strengths, "#4FC4D6")
-    flags = items(a.investor_red_flags, "#ED5644", tag)
+    strengths = items(a.investor_strengths, "#4FC4D6", limits["strength"])
+    flags = items(a.investor_red_flags, "#ED5644", limits["flag"], tag)
     sub = ParagraphStyle("sub", parent=styles["body_bold"], fontSize=8.8)
     table = Table(
         [[_p("Investor strengths", sub), _p("Investor red flags", sub)], [strengths, flags]],
@@ -401,11 +471,11 @@ def _checklist(a: FundraisingAssessment, styles, limits) -> list:
         rows.append([
             Paragraph(str(index + 1), ParagraphStyle("n", parent=styles["body_bold"], alignment=1)),
             Paragraph(label, chip_style),
-            _p(truncate_words(rec.material, limits["material"]), styles["body_bold"]),
-            _p(truncate_words(rec.investor_rationale, limits["rationale"]), styles["body"]),
+            _p(_fit(rec.material, limits["material"], limits), styles["body_bold"]),
+            _p(_fit(rec.investor_rationale, limits["rationale"], limits) if limits["rationale"] else "", styles["body"]),
         ])
         chip_styles.append(("BACKGROUND", (1, index), (1, index), fill))
-    table = Table(rows, colWidths=[0.24 * inch, 0.78 * inch, 2.35 * inch, CONTENT_WIDTH - 3.37 * inch])
+    table = Table(rows, colWidths=[0.24 * inch, 0.78 * inch, 2.95 * inch, CONTENT_WIDTH - 3.97 * inch])
     table.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
@@ -414,11 +484,11 @@ def _checklist(a: FundraisingAssessment, styles, limits) -> list:
         ("LINEBELOW", (0, 0), (-1, -1), 0.4, RULE),
         *chip_styles,
     ]))
-    return [_section_header(5, "Priority completion checklist", styles), Spacer(1, 3), table, Spacer(1, 9)]
+    return [_section_header(5, "Priority completion checklist", styles), Spacer(1, 3), table, Spacer(1, limits["gap"])]
 
 
 def _executive(a: FundraisingAssessment, styles, limits) -> list:
-    text = fit_sentences(a.executive_assessment, limits["exec"])
+    text = _fit(a.executive_assessment, limits["exec"], limits)
     box = Table([[_p(text, styles["exec"])]], colWidths=[CONTENT_WIDTH])
     box.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), CREAM),
@@ -469,7 +539,7 @@ def _render(a: FundraisingAssessment, framework: Framework, settings: Settings, 
     )
     story = (
         _header(a, framework, settings, styles)
-        + _banners(a, styles)
+        + _banners(a, styles, limits)
         + _snapshot(a, styles, limits)
         + _score_and_coverage(a, framework, styles, limits)
         + _findings(a, styles, limits)

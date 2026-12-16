@@ -6,7 +6,7 @@ import base64
 import pymupdf as fitz  # PyMuPDF
 
 from src.models import ExtractedDocument, PageContent, PageImage
-from src.utils import clean_text, find_financial_lines, get_logger
+from src.utils import clean_text, find_financial_lines, get_logger, number_ranges
 from src.validators import CorruptedDocumentError, PasswordProtectedError
 
 log = get_logger(__name__)
@@ -52,7 +52,7 @@ def _page_tables(page: fitz.Page) -> list[list[list[str]]]:
 
 def _render_page(page: fitz.Page) -> str:
     pixmap = page.get_pixmap(matrix=fitz.Matrix(RENDER_ZOOM, RENDER_ZOOM), alpha=False)
-    return base64.standard_b64encode(pixmap.tobytes("png")).decode("ascii")
+    return base64.standard_b64encode(pixmap.tobytes("jpeg", jpg_quality=78)).decode("ascii")
 
 
 def extract_pdf(
@@ -80,6 +80,7 @@ def extract_pdf(
         pages: list[PageContent] = []
         images: list[PageImage] = []
         warnings: list[str] = []
+        omissions: list[str] = []
         all_text: list[str] = []
         visual_candidates: list[int] = []
 
@@ -113,7 +114,7 @@ def extract_pdf(
                 if len(images) < image_budget:
                     try:
                         images.append(
-                            PageImage(page_number=index, media_type="image/png", data_base64=_render_page(page))
+                            PageImage(page_number=index, media_type="image/jpeg", data_base64=_render_page(page))
                         )
                     except Exception:  # noqa: BLE001
                         warnings.append(f"Page {index} of '{filename}' could not be rendered for visual analysis.")
@@ -126,7 +127,11 @@ def extract_pdf(
                 f"{len(rendered)} sent for visual analysis"
             )
             if skipped:
-                msg += f"; {len(skipped)} not analyzed (image limit reached: pages {', '.join(map(str, skipped))})"
+                msg += f"; {len(skipped)} not analyzed (image limit reached: pages {number_ranges(skipped)})"
+                omissions.append(
+                    f"'{filename}': scanned/image-only page(s) {number_ranges(skipped)} were not analyzed "
+                    "(image limit reached)."
+                )
             warnings.append(msg + ".")
         if not any(all_text) and not images:
             warnings.append(f"'{filename}' contains no readable text or images.")
@@ -141,6 +146,7 @@ def extract_pdf(
             images=images,
             financial_figures=find_financial_lines("\n".join(all_text)),
             warnings=warnings,
+            omissions=omissions,
         )
     finally:
         doc.close()

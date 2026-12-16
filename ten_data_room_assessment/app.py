@@ -18,7 +18,7 @@ from src.pipeline import apply_corrections, complete, load_framework, notify_res
 from src.report_generator import assessment_json, render_preview_png
 from src.scoring_engine import display_score
 from src.utils import output_basename
-from src.validators import AssessmentError
+from src.validators import DECK_EXTENSIONS, SUPPORTED_EXTENSIONS, AssessmentError
 
 settings = get_settings()
 # Public assets live in static/ (served at /app/static/... via server.enableStaticServing).
@@ -76,6 +76,8 @@ def get_framework():
 framework = get_framework()
 CATEGORY_OPTIONS = {c.value: framework.investment_categories[c.value] for c in InvestmentCategory}
 STAGE_OPTIONS = {"seed": framework.stages["seed"], "series_a": framework.stages["series_a"]}
+DECK_TYPES = [ext.lstrip(".") for ext in DECK_EXTENSIONS]
+DATA_ROOM_TYPES = [ext.lstrip(".") for ext in SUPPORTED_EXTENSIONS]
 LEVEL_ICON = {"strong": "🟦", "moderate": "🟧", "weak": "🟥", "not_assessed": "⬜"}
 
 
@@ -136,17 +138,18 @@ with st.container(key="card-upload"):
         )
 
     deck_file = st.file_uploader(
-        "Pitch deck · required", type=["pdf", "pptx", "ppt", "zip"], key="deck",
-        help="A PDF, PPTX or PPT deck, or a ZIP of your materials. In a ZIP, the first file named like a deck "
-             "(deck, pitch, investor, presentation) is used as the pitch deck and the rest become data room "
+        "Pitch deck · required", type=[*DECK_TYPES, "zip"], key="deck",
+        help="A PDF, PPTX or PPT deck, or a ZIP of your materials. In a ZIP, the first PDF/PPTX/PPT named like a "
+             "deck (deck, pitch, investor, presentation) is used as the pitch deck and the rest become data room "
              "documents.",
     )
     supporting_files = st.file_uploader(
-        "Data room documents · optional, multiple files", type=["pdf", "pptx", "ppt", "zip"],
+        "Data room documents · optional, multiple files", type=[*DATA_ROOM_TYPES, "zip"],
         accept_multiple_files=True, key="supporting",
-        help=f"Up to {settings.max_supporting_documents} files: financial model, cap table, term sheet, "
-             "IP filings, customer contracts and similar diligence materials. ZIP archives are unpacked "
-             "and their PDF, PPTX and PPT files are used.",
+        help=f"Up to {settings.max_supporting_documents} files: financial model and cap table (Excel or CSV), "
+             "term sheet, contracts, IP assignments and bylaws (Word or PDF), notes (text or Markdown) and scans "
+             "(PNG, JPG, WEBP, TIFF). ZIP archives are unpacked. Anything that cannot be fully read is listed "
+             "on the report.",
     ) or []
 
     with st.expander("Options: company name, category and stage"):
@@ -219,6 +222,13 @@ if prepared:
         issues = extraction.errors + extraction.warnings + [n for n in prepared.notices if n not in extraction.warnings]
         if extraction.errors:
             st.error("Some supporting documents could not be processed:\n\n" + "\n".join(f"- {e}" for e in extraction.errors))
+        unread = [g for g in prepared.reading_gaps if not g.startswith("Not analyzed: ")]  # errors shown above
+        if unread:
+            st.warning(
+                "**Not everything will be analyzed.** The report will list these, so a low score is never caused "
+                "silently by content the app did not read:\n\n" + "\n".join(f"- {g}" for g in unread),
+                icon="⚠️",
+            )
         if issues:
             with st.expander(f"Document extraction notes ({len(issues)})", expanded=bool(extraction.errors)):
                 for item in issues:
@@ -327,13 +337,17 @@ if prepared and result:
         m1.metric("Readiness score", f"{display_score(a.overall_score)} / 100")
         m2.markdown(f'<div class="ten-muted">Classification</div><span class="ten-chip">{html.escape(a.readiness_classification)}</span>', unsafe_allow_html=True)
         m3.metric("Requirements covered", f"{a.coverage_summary.requirements_covered} / {a.coverage_summary.requirements_evaluated}")
-        m4.metric("Critical gaps", len(a.critical_gaps))
+        m4.metric("Open critical items", len(a.blocking_items))
         st.caption(a.score_disclaimer)
 
-        if a.critical_gaps:
-            st.error("**Critical gaps (flagged independently of the score):** " + ", ".join(
-                f"{g.requirement_name} ({EVIDENCE_STATUS_LABELS[g.evidence_status]})" for g in a.critical_gaps
-            ))
+        if a.blocking_items:
+            capped = (f" The evidence score of {display_score(a.uncapped_score)} is capped at "
+                      f"{display_score(a.overall_score)} until they are resolved."
+                      if a.uncapped_score is not None else "")
+            st.error(f"**{a.readiness_classification}.**{capped}\n\n" + "\n".join(f"- {b}" for b in a.blocking_items))
+        if a.reading_gaps:
+            st.warning("**Not everything was analyzed.** Related scores may understate the evidence:\n\n"
+                       + "\n".join(f"- {g}" for g in a.reading_gaps), icon="⚠️")
 
         left, right = st.columns([3, 2])
         with left:
@@ -376,7 +390,8 @@ if prepared and result:
             st.subheader("Investor red flags")
             for item in a.investor_red_flags or []:
                 kind = "Confirmed finding" if item.finding_type.value == "confirmed_adverse_finding" else "Information gap"
-                st.markdown(f"**{item.title}** _({kind})_ — {item.detail}")
+                source = f" · _{item.source_document}" + (f", {item.source_page_or_slide}" if item.source_page_or_slide else "") + "_" if item.source_document else ""
+                st.markdown(f"**{item.title}** _({kind})_ — {item.detail}{source}")
             if not a.investor_red_flags:
                 st.caption("None identified from the submitted materials.")
 

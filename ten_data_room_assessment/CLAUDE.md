@@ -26,8 +26,18 @@
   `config/*.json`. `Framework.validate()` runs at load. Each requirement has `categories`, `stages`,
   `critical_stages` and optional `critical_categories`. Each investment category × stage must have at least
   one requirement in all seven assessment categories.
+- **Never drop content silently.** An extractor that skips anything (rows past a cap, images past the budget,
+  unreadable entries) records it in `ExtractedDocument.omissions`. `build_corpus` records text and image
+  budget cuts in `DocumentCorpus.omissions`. `pipeline.reading_gaps()` merges both with unreadable files into
+  `FundraisingAssessment.reading_gaps`, which the report, UI and email all show. New readers must follow this.
+- **Readiness gate:** `scoring_engine.apply_blocker_gate` handles open critical items (critical gaps plus
+  confirmed adverse findings). It caps the score (`blocker_gate.score_cap`) and replaces the band label. Never
+  show a band label next to an open blocker.
 - **The report is exactly one page.** `report_generator.generate_report` renders at increasing `COMPACTION`
-  levels (shorter narrative, never smaller fonts) and verifies the page count with PyMuPDF. If you add
+  levels (shorter narrative, never smaller fonts) and verifies the page count with PyMuPDF. Soft levels drop
+  only whole sentences (`whole_sentences`). Only the last two `"hard"` levels cut words with "…". Red-flag
+  details and snapshot values are shortened last. The AI is asked for complete sentences within character
+  limits (`WRITING_RULES`, `SNAPSHOT_RULES` in `assessment_prompt.py`). If you add
   content, re-run `tests/test_report_generation.py::test_long_content_still_fits_one_page` and visually
   inspect a render.
 - **Untrusted input:**

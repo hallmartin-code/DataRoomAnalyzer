@@ -74,21 +74,37 @@ class LayoutOverflowError(AssessmentError):
 # ---------------------------------------------------------------------------
 # Upload validation
 # ---------------------------------------------------------------------------
-SUPPORTED_EXTENSIONS = {".pdf": "pdf", ".pptx": "pptx", ".ppt": "ppt"}
-_MAGIC = {
-    "pdf": (b"%PDF",),
-    "pptx": (b"PK\x03\x04",),
-    "ppt": (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1",),
+DECK_EXTENSIONS = {".pdf": "pdf", ".pptx": "pptx", ".ppt": "ppt"}
+SUPPORTED_EXTENSIONS = {
+    **DECK_EXTENSIONS,
+    ".xlsx": "xlsx", ".xlsm": "xlsx", ".xls": "xls", ".csv": "csv",
+    ".docx": "docx", ".doc": "doc",
+    ".txt": "txt", ".md": "md", ".markdown": "md",
+    ".png": "image", ".jpg": "image", ".jpeg": "image", ".webp": "image", ".tif": "image", ".tiff": "image",
 }
+SUPPORTED_FORMATS_TEXT = "PDF, PowerPoint, Excel, CSV, Word, text/Markdown or image (PNG, JPG, WEBP, TIFF)"
+_OLE = (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1",)
+_ZIP = (b"PK\x03\x04",)
+_MAGIC = {
+    "pptx": _ZIP, "xlsx": _ZIP, "docx": _ZIP,
+    "ppt": _OLE, "xls": _OLE, "doc": _OLE,
+}
+_IMAGE_MAGIC = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"II*\x00", b"MM\x00*")
+_TEXT_TYPES = {"csv", "txt", "md"}
+
+
+def _looks_like_text(head: bytes) -> bool:
+    """Plain-text files contain no NUL bytes (UTF-16 files are the exception and carry a BOM)."""
+    return head.startswith((b"\xff\xfe", b"\xfe\xff")) or b"\x00" not in head
 
 
 def validate_upload(filename: str, data: bytes, max_bytes: int) -> str:
-    """Validate an uploaded file and return its type: ``pdf``, ``pptx`` or ``ppt``."""
+    """Validate an uploaded file and return its type (a value of ``SUPPORTED_EXTENSIONS``)."""
     extension = Path(filename or "").suffix.lower()
     file_type = SUPPORTED_EXTENSIONS.get(extension)
     if file_type is None:
         raise UnsupportedFileError(
-            f"'{Path(filename).name}' is not a supported format. Upload PDF, PPTX or PPT files."
+            f"'{Path(filename).name}' is not a supported format. Upload {SUPPORTED_FORMATS_TEXT} files."
         )
     if not data:
         raise CorruptedDocumentError(f"'{Path(filename).name}' is empty.")
@@ -101,6 +117,18 @@ def validate_upload(filename: str, data: bytes, max_bytes: int) -> str:
     if file_type == "pdf":
         if b"%PDF" not in head:
             raise CorruptedDocumentError(f"'{Path(filename).name}' does not look like a valid PDF.")
+    elif file_type in _TEXT_TYPES:
+        if not _looks_like_text(data[:4096]):
+            raise CorruptedDocumentError(f"'{Path(filename).name}' does not look like a text file.")
+    elif file_type == "image":
+        is_webp = data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+        if not (is_webp or data.startswith(_IMAGE_MAGIC)):
+            raise CorruptedDocumentError(f"'{Path(filename).name}' does not look like a valid image.")
+    elif file_type in ("pptx", "xlsx", "docx") and data.startswith(_OLE):
+        # Password-protected Office files are stored as an encrypted OLE container, not a ZIP package.
+        raise PasswordProtectedError(
+            f"'{Path(filename).name}' is password-protected. Remove the password and upload it again."
+        )
     elif not any(data.startswith(m) for m in _MAGIC[file_type]):
         raise CorruptedDocumentError(
             f"'{Path(filename).name}' does not look like a valid {file_type.upper()} file."

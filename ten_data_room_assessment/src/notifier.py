@@ -88,6 +88,9 @@ def build_html(a: FundraisingAssessment, category_labels=None, stage_labels=None
         ("Requirements covered", f"{cov.requirements_covered} / {cov.requirements_evaluated}"),
         ("Documents analyzed", str(cov.documents_uploaded)),
         ("Critical gaps", str(len(a.critical_gaps))),
+        ("Open critical items", str(len(a.blocking_items)) + (
+            f" (score capped from {display_score(a.uncapped_score)})" if a.uncapped_score is not None else "")),
+        ("Not fully analyzed", f"{len(a.reading_gaps)} item(s)" if a.reading_gaps else "Everything uploaded was analyzed"),
         ("Model", a.metadata.model),
         ("Generated", a.metadata.generated_at),
     ]
@@ -152,6 +155,8 @@ def build_text(a: FundraisingAssessment) -> str:
         f"Category: {a.investment_category.value} · Stage: {a.fundraising_stage.value} · {a.assessment_scope.label}",
         f"Requirements covered: {a.coverage_summary.requirements_covered}/{a.coverage_summary.requirements_evaluated}",
         f"Critical gaps: {len(a.critical_gaps)}",
+        f"Open critical items: {len(a.blocking_items)}",
+        *([f"Not fully analyzed: {g}" for g in a.reading_gaps]),
         "",
         a.executive_assessment,
         "",

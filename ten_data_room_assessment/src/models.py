@@ -88,16 +88,23 @@ class PageContent(BaseModel):
     is_low_text: bool = False
 
 
+FileType = Literal["pdf", "pptx", "ppt", "xlsx", "xls", "csv", "docx", "doc", "txt", "md", "image"]
+PageLabel = Literal["page", "slide", "sheet", "section", "image"]
+
+
 class ExtractedDocument(BaseModel):
     filename: str
     role: Literal["pitch_deck", "supporting"]
-    file_type: Literal["pdf", "pptx", "ppt"]
-    page_label: Literal["page", "slide"]
+    file_type: FileType
+    page_label: PageLabel
     page_count: int
     pages: list[PageContent] = Field(default_factory=list)
     images: list[PageImage] = Field(default_factory=list)
     financial_figures: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
+    # Content that exists in the file but was NOT analyzed (rows past a cap, pages past the image limit...).
+    # These feed the report's "not fully read" notice, so a low score is never silently caused by them.
+    omissions: list[str] = Field(default_factory=list)
 
     @property
     def total_characters(self) -> int:
@@ -338,3 +345,8 @@ class FundraisingAssessment(BaseModel):
     priority_recommendations: list[PriorityRecommendation]
     executive_assessment: str
     analysis_limitations: list[str]
+    # Python-generated: files, pages, rows or images that were uploaded but not analyzed.
+    reading_gaps: list[str] = Field(default_factory=list)
+    # Python-generated readiness gate: open critical items cap the score and override the label.
+    uncapped_score: float | None = None
+    blocking_items: list[str] = Field(default_factory=list)

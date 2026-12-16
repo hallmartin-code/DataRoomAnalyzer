@@ -81,7 +81,7 @@ class Settings:
     # Total uncompressed size read out of all ZIP uploads in one run (zip-bomb guard)
     max_archive_total_mb: int = 1000
     max_prompt_characters: int = 600_000
-    max_images: int = 20
+    max_images: int = 40
     low_text_threshold_chars: int = 80
     store_uploads: bool = False
     libreoffice_path: str = ""
@@ -152,7 +152,7 @@ def get_settings() -> Settings:
         max_supporting_documents=_env_int("MAX_SUPPORTING_DOCUMENTS", 15),
         max_archive_total_mb=_env_int("MAX_ARCHIVE_TOTAL_MB", 1000),
         max_prompt_characters=_env_int("MAX_PROMPT_CHARACTERS", 600_000),
-        max_images=_env_int("MAX_VISION_IMAGES", 20),
+        max_images=_env_int("MAX_VISION_IMAGES", 40),
         low_text_threshold_chars=_env_int("LOW_TEXT_THRESHOLD_CHARS", 80),
         store_uploads=_env_bool("STORE_UPLOADS", False),
         libreoffice_path=os.getenv("LIBREOFFICE_PATH", "").strip(),

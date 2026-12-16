@@ -155,3 +155,26 @@ def test_output_naming_convention(framework, settings):
                 "priority_recommendations", "executive_assessment", "analysis_limitations"]:
         assert key in data
     assert output_basename("X", date(2026, 1, 2)) == "TEN_DataRoom_Assessment_X_2026-01-02"
+
+
+def test_report_keeps_whole_findings_blocked_label_and_reading_gaps(framework, settings):
+    from src.models import ExtractedField, FindingType, InvestorRedFlag
+    from src.scoring_engine import apply_blocker_gate
+
+    a = _assessment(framework)
+    a.investor_red_flags = [InvestorRedFlag(
+        title="Conflicting round terms and caps",
+        detail="Deck p.12: US$1M note at a US$17M cap, 20% discount. Term sheet §2: US$1.5M at a US$15M cap.",
+        finding_type=FindingType.CONFIRMED_ADVERSE_FINDING,
+        source_document="Pitch_Deck.pdf vs Term_Sheet.docx", source_page_or_slide="12 vs §2",
+    )]
+    a.company_information.target_raise = ExtractedField(value="US$1M (deck) vs US$1.5M (term sheet)")
+    a.blocking_items = ["Cap table (not evidenced)", "Conflicting round terms and caps (confirmed finding)"]
+    a.overall_score, a.readiness_classification, a.uncapped_score = apply_blocker_gate(70.4, a.blocking_items, framework)
+    a.reading_gaps = ["'Model.xlsx' sheet 'Monthly': 4,210 rows after row 2,000 were not analyzed (row limit 2,000)."]
+    text = " ".join(_pdf_text(generate_report(a, framework, settings).pdf_bytes).split())
+    assert "Term sheet §2: US$1.5M at a US$15M cap." in text  # both sides of the conflict, uncut
+    assert "US$1M (deck) vs US$1.5M (term sheet)" in text
+    assert "BLOCKED: FIX 2 CRITICAL ITEMS" in text and "Capped from 70" in text
+    assert "Not everything was read." in text and "Not fully analyzed" in text
+    assert "Pitch_Deck p. 12 vs Term_Sheet §2" in text

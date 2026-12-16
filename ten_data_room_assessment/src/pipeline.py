@@ -13,6 +13,7 @@ from pathlib import Path
 
 from config.settings import Settings, get_settings
 from src.ai_analyzer import Analyzer, create_analyzer
+from src.assessment_prompt import build_corpus
 from src.category_classifier import resolve, stage_needs_confirmation
 from src.document_extractor import ExtractionResult, UploadedFile, extract_documents
 from src.models import (
@@ -41,6 +42,9 @@ class PreparedAnalysis:
     profile: CompanyProfileResponse
     analyzer: Analyzer
     notices: list[str] = field(default_factory=list)
+    # Everything uploaded but not analyzed: unreadable files, skipped archive entries, rows/pages/images past a
+    # limit. Shown on the report so a low score is never silently caused by something the app did not read.
+    reading_gaps: list[str] = field(default_factory=list)
 
     @property
     def stage_needs_confirmation(self) -> bool:
@@ -71,7 +75,17 @@ def prepare(
     extraction = extract_documents(pitch_deck, supporting, settings)
     analyzer = analyzer or create_analyzer(settings, framework)
     profile = analyzer.extract_profile(extraction.documents)
-    return PreparedAnalysis(extraction, profile, analyzer, notices=list(analyzer.notices))
+    return PreparedAnalysis(
+        extraction, profile, analyzer, notices=list(analyzer.notices),
+        reading_gaps=reading_gaps(extraction, settings),
+    )
+
+
+def reading_gaps(extraction: ExtractionResult, settings: Settings) -> list[str]:
+    """List every file, page, row or image that was uploaded but not analyzed, in plain words."""
+    corpus = build_corpus(extraction.documents, settings.max_prompt_characters, settings.max_images)
+    unreadable = [f"Not analyzed: {error}" for error in extraction.errors]
+    return list(dict.fromkeys(unreadable + extraction.omissions + corpus.omissions))
 
 
 def apply_corrections(
@@ -129,6 +143,7 @@ def complete(
         category_overridden=category_overridden,
         stage_overridden=stage_overridden,
         extraction_warnings=warnings,
+        reading_gaps=prepared.reading_gaps,
     )
     report = generate_report(assessment, framework, settings)
     result = CompletedAssessment(assessment, report)

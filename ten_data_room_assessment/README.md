@@ -59,7 +59,8 @@ Example reports generated in demo mode are in `sample_data/sample_reports/`.
 
 ## Using the app
 
-1. **Upload materials.** Add the pitch deck (PDF, PPTX or PPT) and any supporting documents. Either box
+1. **Upload materials.** Add the pitch deck (PDF, PPTX or PPT) and any supporting documents: Excel (XLSX,
+   XLSM, XLS), CSV, Word (DOCX, DOC), text or Markdown, and images of scanned pages (PNG, JPG, WEBP, TIFF). Either box
    also takes ZIP archives (see [ZIP uploads](#zip-uploads)). Optionally set a
    company name, category or stage override.
 2. **Extract company information.** The app reads the documents and identifies the company, investment
@@ -78,11 +79,39 @@ Example reports generated in demo mode are in `sample_data/sample_reports/`.
    TEN_DataRoom_Assessment_CompanyName_YYYY-MM-DD.json
    ```
 
+### What is (and is not) read
+
+Large uploads are accepted, but Claude only sees a bounded amount per run. The app never drops content
+silently. Every file, sheet row range, page or image that was uploaded but not analyzed is listed:
+- on the review step;
+- in a **"Not everything was read"** notice on the PDF report;
+- in a **Not fully analyzed** row in the coverage table;
+- in `reading_gaps` in the JSON export.
+
+What can be cut:
+- **Text:** at most `MAX_PROMPT_CHARACTERS` per run. When the documents exceed it, the budget is shared fairly:
+  - The pitch deck is reserved up to 40%.
+  - Small files are read in full.
+  - Large files share the rest equally, so no file is starved.
+  - A file that does not fit is cut at a line boundary, not dropped whole.
+- **Images:** at most `MAX_VISION_IMAGES`, and at most 20 MB of image data per request, well under the API
+  request limit. Scans and photos are resized to at most 1568 px and sent as JPEG.
+- **Spreadsheets:** up to 2,000 non-empty rows and 40 columns per sheet, and 40 sheets per workbook. Rows are
+  labelled `R<n>` so findings can cite the sheet and row.
+
+### Readiness gate
+
+Any open critical item replaces the band label with **"Blocked: fix N critical items"** and caps the score at
+`blocker_gate.score_cap` (54) in `config/scoring_weights.json`. Open critical items are critical requirements
+without adequate evidence, plus adverse findings the documents themselves confirm. The uncapped evidence score
+is kept in the JSON (`uncapped_score`) and shown on the report.
+
 ### ZIP uploads
 
 Either upload box accepts `.zip` archives. Archives are unpacked in memory, and nothing is written to disk.
 
-- **What is used:** PDF, PPTX and PPT files at any folder depth. Each archive file is checked like a normal
+- **What is used:** every supported format (see above) at any folder depth. A ZIP in the deck box must
+  contain at least one PDF, PPTX or PPT file to serve as the deck. Each archive file is checked like a normal
   upload.
 - **What is skipped:** other formats, nested archives, password-protected entries, system files
   (`__MACOSX`, `.DS_Store`, `~$` lock files) and anything above `MAX_FILE_SIZE_MB`. Each skipped group is
@@ -178,9 +207,9 @@ See `.env.example` for every option. The key ones:
 | `MAX_FILE_SIZE_MB` | `300` | Per-file upload limit (keep `server.maxUploadSize` in `.streamlit/config.toml` equal) |
 | `MAX_ARCHIVE_TOTAL_MB` | `1000` | Total uncompressed size read from ZIP uploads in one run |
 | `MAX_PROMPT_CHARACTERS` | `600000` | Text budget sent to the AI; anything over it is reported as truncated, never silently dropped |
-| `MAX_VISION_IMAGES` | `20` | Image-based slides sent for visual analysis |
+| `MAX_VISION_IMAGES` | `40` | Images sent for visual analysis per run (image-only pages and slides, scans, photos) |
 | `STORE_UPLOADS` | `false` | Persist uploads to `output/uploads/` |
-| `LIBREOFFICE_PATH` | auto-detect | `soffice` location, for legacy `.ppt` |
+| `LIBREOFFICE_PATH` | auto-detect | `soffice` location, for legacy `.ppt` and `.doc` |
 
 ### Assessment framework (JSON, no code changes needed)
 
@@ -209,17 +238,17 @@ needs requirements for every stage.
 - **Colors:** the palette follows the TEN brand system (Coral, Teal, Amber accents; CTA Yellow chips; Cream
   callouts).
 
-### Legacy PowerPoint (.ppt)
+### Legacy PowerPoint and Word (.ppt, .doc)
 
 Install [LibreOffice](https://www.libreoffice.org/). The app looks for it on the `PATH` and in the standard
-install locations, or you can set `LIBREOFFICE_PATH`. Without LibreOffice, `.ppt` uploads fail with a clear
-message asking for PPTX or PDF instead.
+install locations, or you can set `LIBREOFFICE_PATH`. Without LibreOffice, `.ppt` and `.doc` uploads fail with
+a clear message asking for PPTX, DOCX or PDF instead. Legacy Excel `.xls` is read directly, without LibreOffice.
 
 ---
 
 ## Deploying to Railway
 
-The repository includes a `Dockerfile` (Python 3.13, LibreOffice for `.ppt`), which Railway detects
+The repository includes a `Dockerfile` (Python 3.13, LibreOffice for `.ppt` and `.doc`), which Railway detects
 automatically. `.railwayignore` and `.dockerignore` keep `.env`, `.venv` and `output/` out of the upload.
 Optionally, set **Settings → Healthcheck Path** to `/_stcore/health`.
 
@@ -254,7 +283,7 @@ the cost.
   server.
 - Live analysis of a large data room can take several minutes per request. The Streamlit session stays
   connected during that time.
-- To shrink the image by ~400 MB, drop `.ppt` support: in **Variables**, set the build argument
+- To shrink the image by ~400 MB, drop `.ppt` and `.doc` support: in **Variables**, set the build argument
   `INSTALL_LIBREOFFICE=false`.
 
 ---
@@ -297,7 +326,7 @@ How sending works:
 
 - Document content is sent to the configured AI provider (Anthropic) for analysis. The app tells users this.
 - Uploads are processed in memory and are not stored unless `STORE_UPLOADS=true`.
-- Legacy `.ppt` conversion uses a temporary folder that is always deleted afterwards.
+- Legacy `.ppt`/`.doc` conversion uses a temporary folder that is always deleted afterwards.
 - The app never logs document content or API keys. Error messages never include document text.
 - Document text is wrapped and labeled as untrusted, and the AI is told to ignore embedded instructions.
 - AI output is validated against Pydantic schemas, stripped of control characters, and escaped before it
@@ -344,7 +373,9 @@ config/settings.py           Environment-driven settings
 config/*.json                Scoring weights, benchmarks, requirements
 src/document_extractor.py    Upload validation and dispatch
 src/pdf_extractor.py         PyMuPDF text, tables and page renders
-src/powerpoint_extractor.py  python-pptx text, tables, charts, notes; LibreOffice .ppt conversion
+src/powerpoint_extractor.py  python-pptx text, tables, charts, notes; LibreOffice .ppt/.doc conversion
+src/office_extractor.py      Excel/CSV (sheet + row), Word/text (sections), images (scans) readers
+src/image_utils.py           image resizing and JPEG encoding for vision analysis
 src/assessment_prompt.py     System prompt, document corpus, task prompts, JSON schemas
 src/ai_analyzer.py           Claude client, validation retries, error mapping; demo analyzer
 src/category_classifier.py   Heuristic category/stage detection, override resolution

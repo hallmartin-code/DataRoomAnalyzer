@@ -77,6 +77,11 @@
     {"min_pct": 0, "level": "weak"}
   ],
   "critical_gap_statuses": ["not_evidenced", "referenced"],
+  "blocker_gate": {
+    "_comment": "Open critical items (critical-requirement gaps and confirmed adverse findings) cap the score and replace the readiness label, so the badge never reads better than the findings.",
+    "score_cap": 54,
+    "label": "Blocked: fix {count} critical item{plural}"
+  },
   "document_benchmarks": {
     "_comment": "Internal planning guidelines for a fundraising-ready data room, not universal investor requirements.",
     "life_sciences": {"seed": [15, 25], "series_a": [25, 40]},

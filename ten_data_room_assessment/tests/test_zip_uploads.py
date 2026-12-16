@@ -60,14 +60,14 @@ def test_noise_unsupported_nested_and_encrypted_entries_are_skipped(samples, set
         good.name: _bytes(good),
         "__MACOSX/._x.pdf": b"junk",
         ".DS_Store": b"junk",
-        "notes.txt": b"hello",
+        "model.numbers": b"hello",
         "inner.zip": b"PK\x05\x06" + b"\0" * 18,
         "secret.pdf": _bytes(good),
     }, encrypted={"secret.pdf"})
     result = extract_documents(UploadedFile(deck.name, _bytes(deck)), [archive], settings)
     assert [d.filename for d in result.supporting] == [good.name]
-    joined = " ".join(result.warnings)
-    assert "format other than" in joined and "nested archive" in joined and "password-protected" in joined
+    joined = " ".join(result.omissions)
+    assert "unsupported format" in joined and "nested archive" in joined and "password-protected" in joined
     assert "__MACOSX" not in joined
 
 
@@ -87,7 +87,7 @@ def test_archive_total_budget_limits_extraction(samples, settings):
     result = extract_documents(UploadedFile(deck.name, _bytes(deck)), [_zip("big.zip", entries)], tight)
     assert len(result.supporting) == min(3, tight_bytes // size)
     if size * 3 > tight_bytes:
-        assert any("size limit was reached" in w for w in result.warnings)
+        assert any("size limit was reached" in w for w in result.omissions)
 
 
 def test_zip_bomb_entry_is_rejected(samples, settings):
@@ -96,8 +96,7 @@ def test_zip_bomb_entry_is_rejected(samples, settings):
     small = replace(settings, max_file_size_mb=1)
     result = extract_documents(UploadedFile(deck.name, _bytes(deck)), [bomb], small)
     assert not result.supporting
-    assert any("contains no PDF" in e for e in result.errors)
-    assert any("per-file limit" in w for w in result.warnings) or result.errors
+    assert any("contains no supported documents" in e for e in result.errors)
 
 
 def test_bad_supporting_zip_does_not_abort(samples, settings):
@@ -109,7 +108,9 @@ def test_bad_supporting_zip_does_not_abort(samples, settings):
 
 def test_deck_zip_without_documents_raises(settings):
     with pytest.raises(UnsupportedFileError):
-        extract_documents(_zip("empty.zip", {"readme.txt": b"hi"}), [], settings)
+        extract_documents(_zip("empty.zip", {"readme.exe": b"hi"}), [], settings)
+    with pytest.raises(UnsupportedFileError, match="no PDF, PPTX or PPT"):
+        extract_documents(_zip("no_deck.zip", {"model.csv": b"a,b\n1,2\n"}), [], settings)
     with pytest.raises(CorruptedDocumentError):
         extract_documents(UploadedFile("broken.zip", b"PK nonsense"), [], settings)
 

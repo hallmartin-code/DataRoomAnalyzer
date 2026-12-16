@@ -250,4 +250,6 @@ def test_oversized_corpus_is_truncated_with_notice():
         pages=[PageContent(page_number=i, text="x" * 1000) for i in range(1, 51)],
     )
     corpus = build_corpus([_doc("deck.pdf", "pitch_deck"), big], 10_000, 5)
-    assert corpus.truncated and "partially analyzed" in corpus.notices[0]
+    assert corpus.truncated
+    assert corpus.omissions == corpus.notices
+    assert "pages 11-50 of 50 were not analyzed" in corpus.omissions[0]
