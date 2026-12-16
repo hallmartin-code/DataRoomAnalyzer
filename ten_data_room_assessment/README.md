@@ -207,6 +207,11 @@ The repository includes a `Dockerfile` (Python 3.13, LibreOffice for `.ppt`), wh
 automatically. `.railwayignore` and `.dockerignore` keep `.env`, `.venv` and `output/` out of the upload.
 Optionally, set **Settings → Healthcheck Path** to `/_stcore/health`.
 
+**Deploying from GitHub:** the app lives in the `ten_data_room_assessment/` subfolder of the repository. In
+the Railway service, open **Settings → Source → Root Directory** and set it to `ten_data_room_assessment`.
+Otherwise Railway builds the repo root, finds no app, and fails with "Railpack could not determine how to
+build the app".
+
 1. **Get an API key.** In the Claude Console (console.anthropic.com), open **Settings → API keys** and
    create a key. Make sure the organization has credits.
 2. **Create and deploy the service** from this folder:

@@ -6,8 +6,9 @@
 - Headless run: `python -m src.pipeline deck.pdf --supporting a.pdf --stage seed`
 - Rebuild synthetic decks: `python sample_data/generate_samples.py`
 - Windows venv python: `.venv\Scripts\python.exe`
-- Deploy: `railway up --ci --service web`. The folder is linked to Railway project `ten-dataroom-assessment`
-  and is built from the `Dockerfile`. Secrets (`ANTHROPIC_API_KEY`, `APP_PASSWORD`) are set only in Railway
+- Deploy: push to `main` on GitHub (`hallmartin-code/DataRoomAnalyzer`). Railway project `cozy-benevolence`,
+  service `DataRoomAnalyzer`, builds from the `Dockerfile` with Root Directory `ten_data_room_assessment`.
+  Manual deploy: `railway up --ci --service DataRoomAnalyzer`. Secrets (`ANTHROPIC_API_KEY`, `APP_PASSWORD`) are set only in Railway
   Variables. Keep dependency majors capped in `requirements.txt`: an unpinned build pulled PyMuPDF 2.x.
 
 ## Architecture invariants (do not break)
