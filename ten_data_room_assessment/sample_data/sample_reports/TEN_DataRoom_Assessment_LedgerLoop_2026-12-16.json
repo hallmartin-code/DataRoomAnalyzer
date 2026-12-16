@@ -1,0 +1,1053 @@
+{
+  "metadata": {
+    "assessment_date": "2026-12-16",
+    "generated_at": "2026-12-16T09:09:26",
+    "app_version": "1.0.0",
+    "model": "demo-heuristics",
+    "demo_mode": true,
+    "stage_overridden": false,
+    "category_overridden": false,
+    "extraction_warnings": [
+      "Demonstration mode: results use keyword heuristics, not AI analysis."
+    ]
+  },
+  "company_information": {
+    "company_name": {
+      "value": "LedgerLoop",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "1",
+      "confidence": "medium"
+    },
+    "company_website": {
+      "value": "www.ledgerloop.io",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "1",
+      "confidence": "medium"
+    },
+    "industry": {
+      "value": "SaaS",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "investment_category": {
+      "value": "SaaS",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high"
+    },
+    "company_description": {
+      "value": "Automated revenue reconciliation for mid-market finance teams",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "1",
+      "confidence": "low"
+    },
+    "headquarters": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "fundraising_stage": {
+      "value": "Series A",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high"
+    },
+    "target_raise": {
+      "value": "$15M",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "medium"
+    },
+    "amount_raised_to_date": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "investment_instrument": {
+      "value": "priced round",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "medium"
+    },
+    "valuation_or_cap": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "current_revenue": {
+      "value": "$2.4M ARR",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "confidence": "medium"
+    },
+    "revenue_growth": {
+      "value": "180% YoY",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "confidence": "medium"
+    },
+    "monthly_burn_rate": {
+      "value": "$520K",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "confidence": "medium"
+    },
+    "cash_runway": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "primary_product_or_technology": {
+      "value": "SaaS platform connecting billing, payment processors and the general ledger; Multi-tenant cloud architecture; SOC 2 Type II certified; Product roadmap: AI anomaly detection in 2027",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "3",
+      "confidence": "low"
+    },
+    "target_market": {
+      "value": "Inside sales motion targeting controllers at $50M-$500M revenue companies; Channel partnership with two accounting firms; Qualified pipeline of $3.1M",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "6",
+      "confidence": "low"
+    },
+    "key_traction_milestones": {
+      "value": "$2.4M ARR, growing 180% YoY; 142 customers including three public companies; Net revenue retention of 118%; gross churn under 6%",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "confidence": "low"
+    },
+    "regulatory_status": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "intellectual_property_status": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "founders_and_management": {
+      "value": "Alex Chen, CEO — former controller, previously founded a fintech startup (acquired); Maya Brooks, CTO — ex-staff engineer at a payments company; VP Sales and Head of Customer Success hired in 2026",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low"
+    },
+    "use_of_proceeds": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    }
+  },
+  "investment_category": "saas",
+  "category_confidence": "high",
+  "category_rationale": "Keyword analysis favors Saas (19 signals vs 1 for the next category).",
+  "fundraising_stage": "series_a",
+  "stage_confidence": "high",
+  "assessment_scope": {
+    "scope_type": "pitch_deck_and_supporting_documents",
+    "label": "Pitch deck + supporting documents",
+    "description": "Based on the pitch deck and 2 supporting document(s)."
+  },
+  "overall_score": 51.3,
+  "readiness_classification": "Significant Preparation Required",
+  "score_disclaimer": "This score assesses the submitted evidence and fundraising readiness. It is not a prediction of investment success, a measure of company quality, independent verification, or investment advice.",
+  "assessment_categories": [
+    {
+      "key": "investor_overview",
+      "name": "Investor Overview",
+      "weight": 10.0,
+      "score": 1.94,
+      "percentage": 19.4,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "partial": 2,
+        "not_evidenced": 5,
+        "disclosed": 1
+      },
+      "performance_level": "weak",
+      "summary": "1 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "fundraise_mechanics",
+      "name": "Fundraise Mechanics",
+      "weight": 15.0,
+      "score": 3.0,
+      "percentage": 20.0,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "partial": 4,
+        "not_evidenced": 4
+      },
+      "performance_level": "weak",
+      "summary": "0 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "product_technology",
+      "name": "Product / Technology / Science",
+      "weight": 15.0,
+      "score": 9.5,
+      "percentage": 63.3,
+      "applicable_requirements": 6,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "disclosed": 4,
+        "partial": 2
+      },
+      "performance_level": "moderate",
+      "summary": "4 of 6 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "market_traction",
+      "name": "Market and Traction",
+      "weight": 25.0,
+      "score": 23.21,
+      "percentage": 92.9,
+      "applicable_requirements": 7,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "verified_coverage": 5,
+        "disclosed": 2
+      },
+      "performance_level": "strong",
+      "summary": "7 of 7 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "financials",
+      "name": "Financials",
+      "weight": 15.0,
+      "score": 4.31,
+      "percentage": 28.7,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "not_evidenced": 4,
+        "disclosed": 2,
+        "partial": 2
+      },
+      "performance_level": "weak",
+      "summary": "2 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "team_execution",
+      "name": "Team and Execution",
+      "weight": 15.0,
+      "score": 7.22,
+      "percentage": 48.1,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "disclosed": 3,
+        "partial": 4,
+        "not_evidenced": 1
+      },
+      "performance_level": "moderate",
+      "summary": "3 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "legal_ip",
+      "name": "Legal and IP",
+      "weight": 5.0,
+      "score": 2.14,
+      "percentage": 42.9,
+      "applicable_requirements": 7,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "verified_coverage": 3,
+        "not_evidenced": 4
+      },
+      "performance_level": "moderate",
+      "summary": "3 of 7 requirements adequately evidenced (heuristic)."
+    }
+  ],
+  "requirement_assessments": [
+    {
+      "requirement_id": "ov_company_overview",
+      "requirement_name": "Company overview",
+      "assessment_category": "investor_overview",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide pitch deck."
+    },
+    {
+      "requirement_id": "ov_problem_solution",
+      "requirement_name": "Problem and solution",
+      "assessment_category": "investor_overview",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "2",
+      "confidence": "low",
+      "recommended_action": "Provide pitch deck."
+    },
+    {
+      "requirement_id": "ov_investment_thesis",
+      "requirement_name": "Investment thesis",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "ov_market_opportunity",
+      "requirement_name": "Market opportunity",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare market analysis."
+    },
+    {
+      "requirement_id": "ov_competitive_positioning",
+      "requirement_name": "Competitive positioning",
+      "assessment_category": "investor_overview",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (4 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "7",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ov_business_model",
+      "requirement_name": "Business model",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare pitch deck."
+    },
+    {
+      "requirement_id": "ov_investment_highlights",
+      "requirement_name": "Investment highlights",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "ov_executive_summary",
+      "requirement_name": "Executive summary",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "fm_target_raise",
+      "requirement_name": "Target raise",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide term sheet or round summary."
+    },
+    {
+      "requirement_id": "fm_committed",
+      "requirement_name": "Amount committed or raised to date",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare round summary."
+    },
+    {
+      "requirement_id": "fm_instrument",
+      "requirement_name": "Investment instrument",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide term sheet or safe."
+    },
+    {
+      "requirement_id": "fm_valuation",
+      "requirement_name": "Valuation or valuation cap",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare term sheet or safe."
+    },
+    {
+      "requirement_id": "fm_use_of_proceeds",
+      "requirement_name": "Use of proceeds",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide use of proceeds schedule."
+    },
+    {
+      "requirement_id": "fm_runway",
+      "requirement_name": "Cash runway from the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide financial model."
+    },
+    {
+      "requirement_id": "fm_milestones",
+      "requirement_name": "Milestones funded by the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare milestone plan."
+    },
+    {
+      "requirement_id": "fm_future_capital",
+      "requirement_name": "Future capital requirements",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "sw_functionality",
+      "requirement_name": "Product functionality",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_differentiation",
+      "requirement_name": "Product differentiation",
+      "assessment_category": "product_technology",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "7",
+      "confidence": "low",
+      "recommended_action": "Provide competitive analysis."
+    },
+    {
+      "requirement_id": "sw_roadmap",
+      "requirement_name": "Product roadmap",
+      "assessment_category": "product_technology",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": "Provide product roadmap."
+    },
+    {
+      "requirement_id": "sw_scalability",
+      "requirement_name": "Technical scalability",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_architecture",
+      "requirement_name": "Technology architecture",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_validation",
+      "requirement_name": "Product validation",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_revenue",
+      "requirement_name": "Revenue",
+      "assessment_category": "market_traction",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_revenue_growth",
+      "requirement_name": "Revenue growth",
+      "assessment_category": "market_traction",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_customer_count",
+      "requirement_name": "Customer count",
+      "assessment_category": "market_traction",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_retention",
+      "requirement_name": "Retention",
+      "assessment_category": "market_traction",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (4 keyword matches).",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_pipeline",
+      "requirement_name": "Sales pipeline",
+      "assessment_category": "market_traction",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_unit_economics",
+      "requirement_name": "Unit economics",
+      "assessment_category": "market_traction",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (5 keyword matches).",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "sw_gtm",
+      "requirement_name": "Go-to-market strategy",
+      "assessment_category": "market_traction",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "6",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_historical",
+      "requirement_name": "Historical financial performance",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare historical financial statements."
+    },
+    {
+      "requirement_id": "fin_projections",
+      "requirement_name": "Financial projections",
+      "assessment_category": "financials",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_burn",
+      "requirement_name": "Monthly burn rate",
+      "assessment_category": "financials",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_cash_position",
+      "requirement_name": "Cash position",
+      "assessment_category": "financials",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": "Provide balance sheet."
+    },
+    {
+      "requirement_id": "fin_runway",
+      "requirement_name": "Runway analysis",
+      "assessment_category": "financials",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide financial model."
+    },
+    {
+      "requirement_id": "fin_revenue_assumptions",
+      "requirement_name": "Revenue assumptions",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_capital_requirements",
+      "requirement_name": "Capital requirements",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_milestone_use_of_funds",
+      "requirement_name": "Milestone-based use of funds",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare use of proceeds schedule."
+    },
+    {
+      "requirement_id": "tm_founders",
+      "requirement_name": "Founder experience",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_management",
+      "requirement_name": "Management team",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_industry_expertise",
+      "requirement_name": "Relevant industry expertise",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "tm_technical_expertise",
+      "requirement_name": "Technical or scientific expertise",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "tm_role_ownership",
+      "requirement_name": "Role ownership",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_advisory_board",
+      "requirement_name": "Advisory board",
+      "assessment_category": "team_execution",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare advisor bios."
+    },
+    {
+      "requirement_id": "tm_hiring_plan",
+      "requirement_name": "Hiring requirements",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide hiring plan."
+    },
+    {
+      "requirement_id": "tm_track_record",
+      "requirement_name": "Execution track record",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "lg_corporate_structure",
+      "requirement_name": "Corporate structure",
+      "assessment_category": "legal_ip",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "LedgerLoop_Cap_Table.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_cap_table",
+      "requirement_name": "Capitalization table",
+      "assessment_category": "legal_ip",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (4 keyword matches).",
+      "source_document": "LedgerLoop_Cap_Table.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_ownership_clarity",
+      "requirement_name": "Ownership clarity",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare capitalization table."
+    },
+    {
+      "requirement_id": "lg_ip_ownership",
+      "requirement_name": "Intellectual property ownership",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare ip assignment / license agreements."
+    },
+    {
+      "requirement_id": "lg_patent_status",
+      "requirement_name": "Patent status",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare patent portfolio summary."
+    },
+    {
+      "requirement_id": "lg_employee_equity",
+      "requirement_name": "Employee equity arrangements",
+      "assessment_category": "legal_ip",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (3 keyword matches).",
+      "source_document": "LedgerLoop_Cap_Table.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_material_contracts",
+      "requirement_name": "Material contracts",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare material contracts."
+    }
+  ],
+  "critical_gaps": [
+    {
+      "requirement_id": "fm_valuation",
+      "requirement_name": "Valuation or valuation cap",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced"
+    },
+    {
+      "requirement_id": "fm_milestones",
+      "requirement_name": "Milestones funded by the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced"
+    },
+    {
+      "requirement_id": "lg_ip_ownership",
+      "requirement_name": "Intellectual property ownership",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced"
+    }
+  ],
+  "evidence_references": [
+    {
+      "claim": "$2.4M ARR, growing 180% YoY",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "excerpt": null
+    },
+    {
+      "claim": "Net revenue retention of 118%; gross churn under 6%",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "excerpt": null
+    },
+    {
+      "claim": "Gross margin of 81%",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "5",
+      "excerpt": null
+    },
+    {
+      "claim": "Inside sales motion targeting controllers at $50M-$500M revenue companies",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "6",
+      "excerpt": null
+    },
+    {
+      "claim": "Monthly burn of $520K; cash position $3.9M",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "excerpt": null
+    },
+    {
+      "claim": "Projection: $7.5M ARR by end of 2027",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "excerpt": null
+    },
+    {
+      "claim": "Raising $15M Series A, priced round",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "excerpt": null
+    },
+    {
+      "claim": "ARR | $850K | $2.4M",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "11",
+      "excerpt": null
+    },
+    {
+      "claim": "ARR by month and revenue growth: $850K to $2.4M ARR over 12 months (180% YoY)",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1",
+      "excerpt": null
+    },
+    {
+      "claim": "Cohort retention analysis: net revenue retention 118%, gross churn 5.8%",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1",
+      "excerpt": null
+    },
+    {
+      "claim": "Unit economics: CAC $21K, LTV $86K, payback 14 months, gross margin 81%",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1",
+      "excerpt": null
+    }
+  ],
+  "document_inventory": [
+    {
+      "document_name": "LedgerLoop_SeriesA_Deck.pptx",
+      "document_type": "Pitch deck",
+      "status": "provided",
+      "role": "pitch_deck",
+      "notes": null
+    },
+    {
+      "document_name": "LedgerLoop_SaaS_Metrics.pdf",
+      "document_type": "Supporting document",
+      "status": "provided",
+      "role": "supporting",
+      "notes": null
+    },
+    {
+      "document_name": "LedgerLoop_Cap_Table.pdf",
+      "document_type": "Supporting document",
+      "status": "provided",
+      "role": "supporting",
+      "notes": null
+    }
+  ],
+  "coverage_summary": {
+    "documents_uploaded": 3,
+    "supporting_documents_uploaded": 2,
+    "requirements_evaluated": 52,
+    "requirements_covered": 20,
+    "requirements_verified": 8,
+    "requirements_disclosed": 12,
+    "requirements_partial": 14,
+    "requirements_referenced": 0,
+    "requirements_not_evidenced": 18,
+    "requirements_not_applicable": 0,
+    "recommended_document_range": [
+      15,
+      25
+    ],
+    "additional_documents_recommended": 22,
+    "largest_mismatch": "With 3 of a recommended 15+ documents, Fundraise Mechanics shows the largest gap: 3.0 of 15 points (12.0 points unrealized)."
+  },
+  "investor_strengths": [
+    {
+      "title": "Well-evidenced market and traction",
+      "detail": "7 of 7 requirements addressed, including revenue.",
+      "source_document": "LedgerLoop_SaaS_Metrics.pdf",
+      "source_page_or_slide": "1"
+    },
+    {
+      "title": "Well-evidenced product",
+      "detail": "4 of 6 requirements addressed, including product functionality.",
+      "source_document": "LedgerLoop_SeriesA_Deck.pptx",
+      "source_page_or_slide": "3"
+    }
+  ],
+  "investor_red_flags": [
+    {
+      "title": "Valuation or valuation cap not evidenced",
+      "detail": "No substantiated valuation or valuation cap in the submitted materials; investors may pause diligence.",
+      "finding_type": "information_gap",
+      "source_document": null,
+      "source_page_or_slide": null
+    },
+    {
+      "title": "Milestones funded by the round not evidenced",
+      "detail": "No substantiated milestones funded by the round in the submitted materials; investors may pause diligence.",
+      "finding_type": "information_gap",
+      "source_document": null,
+      "source_page_or_slide": null
+    },
+    {
+      "title": "Intellectual property ownership not evidenced",
+      "detail": "No substantiated intellectual property ownership in the submitted materials; investors may pause diligence.",
+      "finding_type": "information_gap",
+      "source_document": null,
+      "source_page_or_slide": null
+    }
+  ],
+  "priority_recommendations": [
+    {
+      "priority": "critical",
+      "material": "Term sheet or SAFE",
+      "investor_rationale": "Substantiates valuation or valuation cap, currently not evidenced.",
+      "expected_impact": "Removes a potential investment blocker.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "critical",
+      "material": "Milestone plan",
+      "investor_rationale": "Substantiates milestones funded by the round, currently not evidenced.",
+      "expected_impact": "Removes a potential investment blocker.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "critical",
+      "material": "IP assignment / license agreements",
+      "investor_rationale": "Substantiates intellectual property ownership, currently not evidenced.",
+      "expected_impact": "Removes a potential investment blocker.",
+      "assessment_category": "legal_ip"
+    },
+    {
+      "priority": "high",
+      "material": "Term sheet or round summary",
+      "investor_rationale": "Substantiates target raise, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "high",
+      "material": "Use of proceeds schedule",
+      "investor_rationale": "Substantiates use of proceeds, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    }
+  ],
+  "executive_assessment": "LedgerLoop adequately evidences 20 of 52 stage-relevant fundraising requirements in the submitted materials. The most material gap is valuation or valuation cap. Next step: close the critical checklist items before broad investor outreach.",
+  "analysis_limitations": [
+    "DEMONSTRATION MODE: generated by keyword heuristics, not AI analysis.",
+    "Keyword heuristics cannot judge the quality or sufficiency of evidence."
+  ]
+}

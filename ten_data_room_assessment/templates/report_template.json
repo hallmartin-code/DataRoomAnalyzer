@@ -1,0 +1,320 @@
+{
+  "_comment": "Structure template for the TEN Capital Website Analysis document. Contains no company data. Block 'text' values are FIXED wording reproduced verbatim in every report; '{{placeholders}}' and 'field' entries are filled per company. 'count' gives the number of items: an integer is fixed, a [min, max] range is variable. 'sample_count' is how many the reference sample had.",
+  "template_id": "ten_website_analysis",
+  "template_version": "1.0",
+  "document_title_pattern": "{{company_name}} - Website Analysis",
+  "output_format": "docx",
+
+  "page": {
+    "size": "US Letter",
+    "orientation": "portrait",
+    "width_in": 8.5,
+    "height_in": 11.0,
+    "margins_in": {"left": 1.0, "right": 1.0, "top": 0.9, "bottom": 0.9}
+  },
+
+  "styles": {
+    "font_family": "Open Sans",
+    "colors": {
+      "heading_blue": "1F4E79",
+      "heading3_ink": "12161C",
+      "meta_gray": "5A6472"
+    },
+    "normal":        {"size_pt": 10.0},
+    "title":         {"size_pt": 20.0, "bold": true, "color": "heading_blue", "_note": "Normal-style paragraph with direct formatting, not the Word 'Title' style"},
+    "meta_line":     {"size_pt": 9.0, "color": "meta_gray"},
+    "heading_1":     {"size_pt": 15.0, "bold": true, "color": "heading_blue"},
+    "heading_2":     {"size_pt": 12.0, "bold": true, "color": "heading_blue"},
+    "heading_3":     {"size_pt": 10.5, "bold": true, "color": "heading3_ink"},
+    "bullet":        {"word_style": "List Bullet"},
+    "label":         {"bold": true},
+    "example_label": {"italic": true},
+    "quote":         {"italic": true},
+    "table":         {"word_style": "Table Grid", "size_pt": 9.5, "header_bold": true, "columns": 2},
+    "note_small":    {"size_pt": 9.0, "color": "meta_gray"},
+    "note_small_italic": {"size_pt": 9.0, "italic": true, "color": "meta_gray"},
+    "url_list":      {"size_pt": 8.5, "color": "meta_gray", "word_style": "List Bullet"}
+  },
+
+  "footer": {
+    "font_size_pt": 7.0,
+    "logo": "assets/logo.png",
+    "layout": "[logo]  {{company_name}} - Website Analysis      {{page_number}}      Compiled on {{compiled_date}} by TEN Capital Network",
+    "compiled_date_format": "MM/DD/YYYY"
+  },
+
+  "enumerations": {
+    "scorecard_rating": {
+      "values": ["Strong", "Good", "Weak"],
+      "_note": "Values observed in the reference sample. Confirm with the generator whether additional levels (e.g. 'Moderate', 'Missing') exist."
+    },
+    "narrative_coverage": {
+      "values": ["Addressed", "Partially addressed", "Missing", "Not quantified"]
+    },
+    "reg_d_posture": {
+      "values": ["n/a"],
+      "_note": "Free-text posture label; the reference sample used 'n/a'. Expected alternatives include 506(b)-compatible and 506(c)-compatible postures."
+    }
+  },
+
+  "fixed_lists": {
+    "scorecard_categories": [
+      "Scientific / Technical Credibility",
+      "Founder Credibility",
+      "Product Positioning",
+      "Market Opportunity Communication",
+      "Commercialization Story",
+      "Traction Evidence",
+      "Investor Readiness",
+      "Fundraising Supportiveness"
+    ],
+    "investor_questions": [
+      "Why Now?",
+      "Why This Team?",
+      "Why This Market?",
+      "Why This Product Wins?",
+      "Why This Becomes Large?"
+    ]
+  },
+
+  "sections": [
+    {
+      "id": "cover",
+      "blocks": [
+        {"type": "title", "text": "{{company_name}} - Website Analysis"},
+        {"type": "meta_line", "text": "{{website_url}}  •  {{industry_descriptor}}"}
+      ]
+    },
+
+    {
+      "id": "executive_summary",
+      "heading_1": "Executive Summary",
+      "blocks": [
+        {"type": "paragraph", "field": "summary_strengths", "guidance": "What the site does well for an investor reader, citing its most specific evidence."},
+        {"type": "paragraph", "field": "summary_weaknesses", "guidance": "Who the site is built for versus investors, and the main missing investor content."},
+        {"type": "label", "text": "Current Investor Readiness Score: {{readiness_score}}/10", "field_format": {"readiness_score": "number 0-10, one decimal allowed"}},
+        {
+          "type": "heading_2", "text": "Category Scorecard"
+        },
+        {
+          "type": "table", "id": "category_scorecard",
+          "columns": ["Category", "Assessment"],
+          "rows": "fixed_lists.scorecard_categories",
+          "cell_field": {"Assessment": "enumerations.scorecard_rating"}
+        }
+      ]
+    },
+
+    {
+      "id": "whats_working",
+      "heading_1": "What's Working",
+      "repeat": {
+        "count": [3, 6], "sample_count": 4,
+        "item": [
+          {"type": "heading_2", "text": "{{n}}. {{strength_title}}"},
+          {"type": "paragraph", "field": "strength_explanation"},
+          {"type": "bullets", "field": "strength_evidence_points", "count": [2, 5], "guidance": "Specific facts quoted from the site."},
+          {
+            "type": "optional_group", "id": "investor_signal",
+            "_note": "Appears under selected strengths only (1 of 4 in the sample).",
+            "blocks": [
+              {"type": "heading_3", "text": "Investor Signal"},
+              {"type": "paragraph", "field": "investor_signal_lead_in"},
+              {"type": "bullets", "field": "investor_signal_points", "count": [2, 4]}
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      "id": "gaps_and_weaknesses",
+      "heading_1": "Gaps and Weaknesses",
+      "repeat": {
+        "count": [3, 8], "sample_count": 6,
+        "item": [
+          {"type": "heading_2", "text": "{{n}}. {{gap_title}}"},
+          {"type": "paragraph", "field": "gap_explanation", "_note": "For the first (largest) gap, the paragraph opens with the bold sentence 'This is the largest investor concern.'", "bold_prefix_on_first_item": "This is the largest investor concern."},
+          {"type": "paragraph", "text": "The website does not clearly communicate:"},
+          {"type": "bullets", "field": "missing_items", "count": [3, 5]},
+          {"type": "heading_3", "text": "Investor Question"},
+          {"type": "quote", "text": "“{{investor_question}}”"},
+          {"type": "paragraph", "field": "question_coverage_finding", "guidance": "Whether and where the reviewed pages answer the question."}
+        ]
+      },
+      "after_repeat": [
+        {"type": "heading_2", "text": "Investor-Facing Narrative"},
+        {"type": "paragraph", "text": "How well the site answers the five questions an investor brings to it:"},
+        {
+          "type": "table", "id": "investor_narrative",
+          "columns": ["Question", "Coverage"],
+          "rows": "fixed_lists.investor_questions",
+          "cell_field": {"Coverage": "enumerations.narrative_coverage"}
+        }
+      ]
+    },
+
+    {
+      "id": "actionable_improvements",
+      "heading_1": "Actionable Improvements",
+      "repeat": {
+        "count": [3, 8], "sample_count": 6,
+        "item": [
+          {"type": "heading_2", "text": "Priority #{{n}}: {{priority_title}}"},
+          {"type": "paragraph", "field": "priority_rationale"},
+          {
+            "type": "optional_group", "id": "proposed_section",
+            "_note": "Proposed page/section outline; omitted for some priorities (1 of 6 in the sample).",
+            "blocks": [
+              {"type": "label", "text": "{{proposed_section_name}}"},
+              {"type": "bullets", "field": "proposed_section_contents", "count": [3, 6]}
+            ]
+          },
+          {"type": "example_label", "text": "Example:"},
+          {"type": "bullets", "field": "example_copy", "count": [1, 3], "guidance": "Illustrative website copy. Use XX placeholders for figures the company has not published."}
+        ]
+      },
+      "after_repeat": [
+        {"type": "heading_2", "text": "Commercial Proof Points"},
+        {"type": "paragraph", "text": "Metrics this company should publish. Formats are placeholders, not reported figures."},
+        {
+          "type": "table", "id": "proof_points",
+          "columns": ["Metric", "Example Format"],
+          "row_count": [5, 10], "sample_count": 8,
+          "cell_field": {"Metric": "metric_name", "Example Format": "placeholder format such as $X.XM, XX%, XXX+"}
+        },
+        {"type": "quote", "text": "Even modest numbers are better than no numbers."}
+      ]
+    },
+
+    {
+      "id": "financial_storytelling",
+      "heading_1": "Financial Storytelling (Without Violating Securities Rules)",
+      "blocks": [
+        {"type": "paragraph", "field": "storytelling_approach", "guidance": "How growth can be communicated without referencing a capital raise or offering."},
+        {"type": "label", "text": "Commercial Milestones"},
+        {"type": "bullets", "field": "commercial_milestone_types", "count": [3, 6]},
+        {"type": "label", "text": "Market Opportunity — present:"},
+        {"type": "bullets", "field": "market_opportunity_points", "count": [3, 6]},
+        {"type": "label", "text": "Avoid:"},
+        {"type": "bullets", "fixed_items": [
+          "Promises of investment returns",
+          "Forecasted investor gains",
+          "Promotional fundraising language"
+        ]}
+      ]
+    },
+
+    {
+      "id": "reg_d",
+      "heading_1": "SEC Regulation D Considerations",
+      "blocks": [
+        {"type": "quote", "text": "(Assuming future U.S. fundraising activity.)"},
+        {"type": "label", "text": "The site's current posture reads as: {{reg_d_posture}}."},
+        {"type": "heading_2", "text": "If Using Rule 506(b)"},
+        {"type": "paragraph", "text": "Avoid general solicitation. Recommended approach:"},
+        {"type": "bullets", "fixed_items": [
+          "Public website remains informational",
+          "No active fundraising language",
+          "No investment opportunity pages",
+          "Investor materials gated behind password access",
+          "Access only after establishing substantive investor relationships"
+        ]},
+        {"type": "label", "text": "Appropriate structure"},
+        {
+          "type": "table", "id": "site_vs_portal",
+          "columns": ["Public Site", "Private Investor Portal"],
+          "fixed_rows": [
+            ["Company information", "Financials"],
+            ["Product information", "Data room"],
+            ["Team", "Pitch deck"],
+            ["News", "Fundraising materials"]
+          ]
+        },
+        {"type": "heading_2", "text": "If Using Rule 506(c)"},
+        {"type": "paragraph", "text": "Public discussion is permissible, but:"},
+        {"type": "bullets", "fixed_items": [
+          "Avoid performance claims",
+          "Avoid investment return projections",
+          "Use clear securities disclaimers",
+          "Verify accredited investor status before accepting investments"
+        ]},
+        {"type": "label", "text": "Recommended footer language"},
+        {"type": "quote", "text": "Information presented is for informational purposes only and does not constitute an offer to sell or solicitation of an offer to buy securities."},
+        {"type": "note_small_italic", "text": "This section is general guidance, not legal advice. Confirm all securities matters with qualified counsel."}
+      ]
+    },
+
+    {
+      "id": "ux_enhancements",
+      "heading_1": "Presentation & UX Enhancements",
+      "blocks": [
+        {"type": "heading_2", "text": "Homepage — Above the Fold"},
+        {"type": "paragraph", "text": "Current: {{homepage_current_state}}"},
+        {"type": "label", "text": "Recommended:"},
+        {"type": "bullets", "fixed_items": [
+          "One-sentence value proposition",
+          "Product image",
+          "Key metrics",
+          "Partner logos"
+        ]},
+        {"type": "example_label", "text": "Example:"},
+        {"type": "label", "text": "{{example_headline}}"},
+        {"type": "bullets", "field": "example_supporting_lines", "count": 3},
+
+        {"type": "heading_2", "text": "Stronger Visual Hierarchy"},
+        {"type": "paragraph", "text": "Current: {{visual_hierarchy_current_state}}"},
+        {"type": "label", "text": "Add:"},
+        {"type": "bullets", "fixed_items": [
+          "Infographics",
+          "Timeline of milestones",
+          "Product workflow diagrams",
+          "Validation visuals"
+        ]},
+
+        {"type": "heading_2", "text": "Improve Leadership Section"},
+        {"type": "paragraph", "field": "leadership_current_state"},
+        {"type": "label", "text": "Add:"},
+        {"type": "bullets", "fixed_items": [
+          "Professional headshots",
+          "Founder achievements",
+          "Publications",
+          "Prior exits",
+          "Academic or industry affiliations"
+        ]},
+        {"type": "quote", "text": "Investors back people first."},
+
+        {"type": "heading_2", "text": "Add Milestone Timeline"},
+        {"type": "paragraph", "text": "Dates below are drawn from the site. Confirm and extend before publishing."},
+        {
+          "type": "table", "id": "milestone_timeline",
+          "columns": ["Year", "Milestone"],
+          "row_count": [2, 8], "sample_count": 3,
+          "cell_field": {"Year": "YYYY", "Milestone": "milestone_description"},
+          "_note": "Only dates stated on the reviewed pages."
+        },
+        {"type": "quote", "text": "Investors love progress visualization."},
+
+        {"type": "heading_2", "text": "Improve Calls-to-Action"},
+        {"type": "paragraph", "text": "Current: {{cta_current_state}}"},
+        {"type": "label", "text": "Add:"},
+        {"type": "bullets", "field": "recommended_ctas", "count": [3, 6]}
+      ]
+    },
+
+    {
+      "id": "overall_assessment",
+      "heading_1": "Overall Assessment",
+      "blocks": [
+        {"type": "paragraph", "field": "overall_strengths"},
+        {"type": "paragraph", "field": "overall_gaps"},
+        {"type": "paragraph", "text": "If {{company_name}} adds:"},
+        {"type": "bullets", "field": "improvement_summary", "count": [3, 8], "guidance": "One line per Actionable Improvements priority, in the same order."},
+        {"type": "paragraph", "text": "the website could move from a {{readiness_score}}/10 investor-readiness score to approximately {{target_score_range}}/10, substantially improving first impressions with {{target_investor_types}}."},
+        {"type": "heading_2", "text": "Pages Reviewed"},
+        {"type": "note_small", "text": "This analysis is based on the following pages. Content behind logins, in downloadable files, or rendered only in the browser was not reviewed."},
+        {"type": "url_list", "field": "pages_reviewed", "count": [1, 9], "_note": "Homepage plus up to eight internal pages."}
+      ]
+    }
+  ]
+}

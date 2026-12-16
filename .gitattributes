@@ -1,0 +1,12 @@
+# Normalize text to LF in the repository; never convert binary formats.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.webp binary
+*.docx binary
+*.pptx binary
+*.ppt binary
+*.ttf binary
+*.woff2 binary

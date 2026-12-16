@@ -1,0 +1,954 @@
+{
+  "metadata": {
+    "assessment_date": "2026-12-16",
+    "generated_at": "2026-12-16T09:09:24",
+    "app_version": "1.0.0",
+    "model": "demo-heuristics",
+    "demo_mode": true,
+    "stage_overridden": false,
+    "category_overridden": false,
+    "extraction_warnings": [
+      "'Lumetric_Seed_Deck.pdf': 1 image-based page(s) with little extractable text; 1 sent for visual analysis.",
+      "Demonstration mode: results use keyword heuristics, not AI analysis."
+    ]
+  },
+  "company_information": {
+    "company_name": {
+      "value": "Lumetric Materials",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "medium"
+    },
+    "company_website": {
+      "value": "www.lumetric.tech",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "medium"
+    },
+    "industry": {
+      "value": "Deep Tech",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "investment_category": {
+      "value": "Deep Tech",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high"
+    },
+    "company_description": {
+      "value": "Solid-state photonic cooling films for data centers",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low"
+    },
+    "headquarters": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "fundraising_stage": {
+      "value": "Seed",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high"
+    },
+    "target_raise": {
+      "value": "$4M",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "medium"
+    },
+    "amount_raised_to_date": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "investment_instrument": {
+      "value": "SAFE",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "medium"
+    },
+    "valuation_or_cap": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "current_revenue": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "revenue_growth": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "monthly_burn_rate": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "cash_runway": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "primary_product_or_technology": {
+      "value": "Proprietary nanostructured metamaterial film radiates heat passively; Novel architecture outperforms commercial films by 3.2x in emissivity tests; Technology readiness level: TRL 4 (validated in laboratory environment)",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "3",
+      "confidence": "low"
+    },
+    "target_market": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "key_traction_milestones": {
+      "value": "Two letters of intent from colocation operators; Design partner agreement with a regional cloud provider (joint development); Paid pilot proposal under review",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "6",
+      "confidence": "low"
+    },
+    "regulatory_status": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "intellectual_property_status": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "founders_and_management": {
+      "value": "Dr. Sofia Reyes, CEO — PhD materials science, former research scientist; Ken Adler, COO — 12 years scaling manufacturing at a solar company",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low"
+    },
+    "use_of_proceeds": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    }
+  },
+  "investment_category": "deep_tech",
+  "category_confidence": "high",
+  "category_rationale": "Keyword analysis favors Deep Tech (14 signals vs 1 for the next category).",
+  "fundraising_stage": "seed",
+  "stage_confidence": "high",
+  "assessment_scope": {
+    "scope_type": "pitch_deck_and_supporting_documents",
+    "label": "Pitch deck + supporting documents",
+    "description": "Based on the pitch deck and 1 supporting document(s)."
+  },
+  "overall_score": 41.0,
+  "readiness_classification": "Significant Preparation Required",
+  "score_disclaimer": "This score assesses the submitted evidence and fundraising readiness. It is not a prediction of investment success, a measure of company quality, independent verification, or investment advice.",
+  "assessment_categories": [
+    {
+      "key": "investor_overview",
+      "name": "Investor Overview",
+      "weight": 10.0,
+      "score": 1.5,
+      "percentage": 15.0,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "partial": 3,
+        "not_evidenced": 5
+      },
+      "performance_level": "weak",
+      "summary": "0 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "fundraise_mechanics",
+      "name": "Fundraise Mechanics",
+      "weight": 15.0,
+      "score": 2.91,
+      "percentage": 19.4,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "disclosed": 1,
+        "not_evidenced": 5,
+        "partial": 2
+      },
+      "performance_level": "weak",
+      "summary": "1 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "product_technology",
+      "name": "Product / Technology / Science",
+      "weight": 25.0,
+      "score": 17.92,
+      "percentage": 71.7,
+      "applicable_requirements": 6,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "partial": 2,
+        "disclosed": 2,
+        "verified_coverage": 2
+      },
+      "performance_level": "strong",
+      "summary": "4 of 6 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "market_traction",
+      "name": "Market and Traction",
+      "weight": 20.0,
+      "score": 13.25,
+      "percentage": 66.2,
+      "applicable_requirements": 4,
+      "not_applicable_requirements": 1,
+      "status_counts": {
+        "disclosed": 3,
+        "partial": 1,
+        "not_applicable": 1
+      },
+      "performance_level": "moderate",
+      "summary": "3 of 4 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "financials",
+      "name": "Financials",
+      "weight": 10.0,
+      "score": 1.14,
+      "percentage": 11.4,
+      "applicable_requirements": 7,
+      "not_applicable_requirements": 1,
+      "status_counts": {
+        "not_applicable": 1,
+        "partial": 2,
+        "not_evidenced": 5
+      },
+      "performance_level": "weak",
+      "summary": "0 of 7 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "team_execution",
+      "name": "Team and Execution",
+      "weight": 10.0,
+      "score": 4.31,
+      "percentage": 43.1,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "partial": 3,
+        "disclosed": 3,
+        "not_evidenced": 2
+      },
+      "performance_level": "moderate",
+      "summary": "3 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "legal_ip",
+      "name": "Legal and IP",
+      "weight": 10.0,
+      "score": 0.0,
+      "percentage": 0.0,
+      "applicable_requirements": 6,
+      "not_applicable_requirements": 1,
+      "status_counts": {
+        "not_evidenced": 6,
+        "not_applicable": 1
+      },
+      "performance_level": "weak",
+      "summary": "0 of 6 requirements adequately evidenced (heuristic)."
+    }
+  ],
+  "requirement_assessments": [
+    {
+      "requirement_id": "ov_company_overview",
+      "requirement_name": "Company overview",
+      "assessment_category": "investor_overview",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": "Provide pitch deck."
+    },
+    {
+      "requirement_id": "ov_problem_solution",
+      "requirement_name": "Problem and solution",
+      "assessment_category": "investor_overview",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "2",
+      "confidence": "low",
+      "recommended_action": "Provide pitch deck."
+    },
+    {
+      "requirement_id": "ov_investment_thesis",
+      "requirement_name": "Investment thesis",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "ov_market_opportunity",
+      "requirement_name": "Market opportunity",
+      "assessment_category": "investor_overview",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": "Provide market analysis."
+    },
+    {
+      "requirement_id": "ov_competitive_positioning",
+      "requirement_name": "Competitive positioning",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare competitive analysis."
+    },
+    {
+      "requirement_id": "ov_business_model",
+      "requirement_name": "Business model",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare pitch deck."
+    },
+    {
+      "requirement_id": "ov_investment_highlights",
+      "requirement_name": "Investment highlights",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "ov_executive_summary",
+      "requirement_name": "Executive summary",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "fm_target_raise",
+      "requirement_name": "Target raise",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fm_committed",
+      "requirement_name": "Amount committed or raised to date",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare round summary."
+    },
+    {
+      "requirement_id": "fm_instrument",
+      "requirement_name": "Investment instrument",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide term sheet or safe."
+    },
+    {
+      "requirement_id": "fm_valuation",
+      "requirement_name": "Valuation or valuation cap",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare term sheet or safe."
+    },
+    {
+      "requirement_id": "fm_use_of_proceeds",
+      "requirement_name": "Use of proceeds",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide use of proceeds schedule."
+    },
+    {
+      "requirement_id": "fm_runway",
+      "requirement_name": "Cash runway from the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fm_milestones",
+      "requirement_name": "Milestones funded by the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare milestone plan."
+    },
+    {
+      "requirement_id": "fm_future_capital",
+      "requirement_name": "Future capital requirements",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "dt_architecture",
+      "requirement_name": "Technical architecture",
+      "assessment_category": "product_technology",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": "Provide technical white paper."
+    },
+    {
+      "requirement_id": "dt_differentiation",
+      "requirement_name": "Technical differentiation",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "dt_trl",
+      "requirement_name": "Technology readiness level",
+      "assessment_category": "product_technology",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "Lumetric_Technical_Whitepaper.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "dt_prototype_validation",
+      "requirement_name": "Prototype validation",
+      "assessment_category": "product_technology",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (3 keyword matches).",
+      "source_document": "Lumetric_Technical_Whitepaper.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "dt_manufacturing",
+      "requirement_name": "Manufacturing feasibility",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (4 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "7",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "dt_scalability",
+      "requirement_name": "Scalability",
+      "assessment_category": "product_technology",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "7",
+      "confidence": "low",
+      "recommended_action": "Provide manufacturing plan."
+    },
+    {
+      "requirement_id": "dt_pilots",
+      "requirement_name": "Pilot programs",
+      "assessment_category": "market_traction",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "6",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "dt_lois",
+      "requirement_name": "Letters of intent",
+      "assessment_category": "market_traction",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "6",
+      "confidence": "low",
+      "recommended_action": "Provide letters of intent."
+    },
+    {
+      "requirement_id": "dt_design_partners",
+      "requirement_name": "Design partners",
+      "assessment_category": "market_traction",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "6",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "dt_commercial_validation",
+      "requirement_name": "Commercial validation",
+      "assessment_category": "market_traction",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "6",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "dt_customer_adoption",
+      "requirement_name": "Customer adoption",
+      "assessment_category": "market_traction",
+      "evidence_status": "not_applicable",
+      "evidence_summary": "Not applicable for this investment category or fundraising stage.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_historical",
+      "requirement_name": "Historical financial performance",
+      "assessment_category": "financials",
+      "evidence_status": "not_applicable",
+      "evidence_summary": "Not applicable for this investment category or fundraising stage.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_projections",
+      "requirement_name": "Financial projections",
+      "assessment_category": "financials",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "5",
+      "confidence": "low",
+      "recommended_action": "Provide financial model."
+    },
+    {
+      "requirement_id": "fin_burn",
+      "requirement_name": "Monthly burn rate",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_cash_position",
+      "requirement_name": "Cash position",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare balance sheet."
+    },
+    {
+      "requirement_id": "fin_runway",
+      "requirement_name": "Runway analysis",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_revenue_assumptions",
+      "requirement_name": "Revenue assumptions",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_capital_requirements",
+      "requirement_name": "Capital requirements",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_milestone_use_of_funds",
+      "requirement_name": "Milestone-based use of funds",
+      "assessment_category": "financials",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide use of proceeds schedule."
+    },
+    {
+      "requirement_id": "tm_founders",
+      "requirement_name": "Founder experience",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "tm_management",
+      "requirement_name": "Management team",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_industry_expertise",
+      "requirement_name": "Relevant industry expertise",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "tm_technical_expertise",
+      "requirement_name": "Technical or scientific expertise",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_role_ownership",
+      "requirement_name": "Role ownership",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (4 keyword matches).",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_advisory_board",
+      "requirement_name": "Advisory board",
+      "assessment_category": "team_execution",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare advisor bios."
+    },
+    {
+      "requirement_id": "tm_hiring_plan",
+      "requirement_name": "Hiring requirements",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide hiring plan."
+    },
+    {
+      "requirement_id": "tm_track_record",
+      "requirement_name": "Execution track record",
+      "assessment_category": "team_execution",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare team bios."
+    },
+    {
+      "requirement_id": "lg_corporate_structure",
+      "requirement_name": "Corporate structure",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare certificate of incorporation."
+    },
+    {
+      "requirement_id": "lg_cap_table",
+      "requirement_name": "Capitalization table",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare capitalization table."
+    },
+    {
+      "requirement_id": "lg_ownership_clarity",
+      "requirement_name": "Ownership clarity",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare capitalization table."
+    },
+    {
+      "requirement_id": "lg_ip_ownership",
+      "requirement_name": "Intellectual property ownership",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare ip assignment / license agreements."
+    },
+    {
+      "requirement_id": "lg_patent_status",
+      "requirement_name": "Patent status",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare patent portfolio summary."
+    },
+    {
+      "requirement_id": "lg_employee_equity",
+      "requirement_name": "Employee equity arrangements",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare equity incentive plan."
+    },
+    {
+      "requirement_id": "lg_material_contracts",
+      "requirement_name": "Material contracts",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_applicable",
+      "evidence_summary": "Not applicable for this investment category or fundraising stage.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high",
+      "recommended_action": null
+    }
+  ],
+  "critical_gaps": [
+    {
+      "requirement_id": "fm_valuation",
+      "requirement_name": "Valuation or valuation cap",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced"
+    },
+    {
+      "requirement_id": "lg_ip_ownership",
+      "requirement_name": "Intellectual property ownership",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced"
+    }
+  ],
+  "evidence_references": [
+    {
+      "claim": "• Raising $4M on a SAFE",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "excerpt": null
+    }
+  ],
+  "document_inventory": [
+    {
+      "document_name": "Lumetric_Seed_Deck.pdf",
+      "document_type": "Pitch deck",
+      "status": "provided",
+      "role": "pitch_deck",
+      "notes": null
+    },
+    {
+      "document_name": "Lumetric_Technical_Whitepaper.pdf",
+      "document_type": "Supporting document",
+      "status": "provided",
+      "role": "supporting",
+      "notes": null
+    }
+  ],
+  "coverage_summary": {
+    "documents_uploaded": 2,
+    "supporting_documents_uploaded": 1,
+    "requirements_evaluated": 47,
+    "requirements_covered": 11,
+    "requirements_verified": 2,
+    "requirements_disclosed": 9,
+    "requirements_partial": 13,
+    "requirements_referenced": 0,
+    "requirements_not_evidenced": 23,
+    "requirements_not_applicable": 3,
+    "recommended_document_range": [
+      12,
+      20
+    ],
+    "additional_documents_recommended": 18,
+    "largest_mismatch": "With 2 of a recommended 12+ documents, Fundraise Mechanics shows the largest gap: 2.9 of 15 points (12.1 points unrealized)."
+  },
+  "investor_strengths": [
+    {
+      "title": "Well-evidenced market and traction",
+      "detail": "3 of 4 requirements addressed, including pilot programs.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "6"
+    },
+    {
+      "title": "Well-evidenced product",
+      "detail": "4 of 6 requirements addressed, including technical differentiation.",
+      "source_document": "Lumetric_Seed_Deck.pdf",
+      "source_page_or_slide": "3"
+    }
+  ],
+  "investor_red_flags": [
+    {
+      "title": "Valuation or valuation cap not evidenced",
+      "detail": "No substantiated valuation or valuation cap in the submitted materials; investors may pause diligence.",
+      "finding_type": "information_gap",
+      "source_document": null,
+      "source_page_or_slide": null
+    },
+    {
+      "title": "Intellectual property ownership not evidenced",
+      "detail": "No substantiated intellectual property ownership in the submitted materials; investors may pause diligence.",
+      "finding_type": "information_gap",
+      "source_document": null,
+      "source_page_or_slide": null
+    }
+  ],
+  "priority_recommendations": [
+    {
+      "priority": "critical",
+      "material": "Term sheet or SAFE",
+      "investor_rationale": "Substantiates valuation or valuation cap, currently not evidenced.",
+      "expected_impact": "Removes a potential investment blocker.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "critical",
+      "material": "IP assignment / license agreements",
+      "investor_rationale": "Substantiates intellectual property ownership, currently not evidenced.",
+      "expected_impact": "Removes a potential investment blocker.",
+      "assessment_category": "legal_ip"
+    },
+    {
+      "priority": "high",
+      "material": "Use of proceeds schedule",
+      "investor_rationale": "Substantiates use of proceeds, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "high",
+      "material": "Team bios",
+      "investor_rationale": "Substantiates founder experience, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "team_execution"
+    },
+    {
+      "priority": "high",
+      "material": "Term sheet or round summary",
+      "investor_rationale": "Substantiates target raise, currently disclosed.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    }
+  ],
+  "executive_assessment": "Lumetric Materials adequately evidences 11 of 47 stage-relevant fundraising requirements in the submitted materials. The most material gap is valuation or valuation cap. Next step: close the critical checklist items before broad investor outreach.",
+  "analysis_limitations": [
+    "DEMONSTRATION MODE: generated by keyword heuristics, not AI analysis.",
+    "Keyword heuristics cannot judge the quality or sufficiency of evidence."
+  ]
+}

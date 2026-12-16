@@ -1,0 +1,13 @@
+# TEN Capital — Fundraising-First Data Room Assessment
+# Python 3.11 or later
+streamlit>=1.45,<2
+pymupdf>=1.24,<2  # 2.x is untested
+python-pptx>=1.0,<2
+anthropic>=2.21,<3
+pydantic>=2.7,<3
+reportlab>=4.0,<6
+pillow>=10.0,<14
+python-dotenv>=1.0
+requests>=2.31,<3  # Resend email API
+pandas>=2.0,<4
+pytest>=8.0

@@ -1,0 +1,1039 @@
+{
+  "metadata": {
+    "assessment_date": "2026-12-16",
+    "generated_at": "2026-12-16T09:09:23",
+    "app_version": "1.0.0",
+    "model": "demo-heuristics",
+    "demo_mode": true,
+    "stage_overridden": false,
+    "category_overridden": false,
+    "extraction_warnings": [
+      "Demonstration mode: results use keyword heuristics, not AI analysis."
+    ]
+  },
+  "company_information": {
+    "company_name": {
+      "value": "CardioSense Medical",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "1",
+      "confidence": "medium"
+    },
+    "company_website": {
+      "value": "www.cardiosense.health",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "1",
+      "confidence": "medium"
+    },
+    "industry": {
+      "value": "Life Sciences",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "investment_category": {
+      "value": "Life Sciences",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high"
+    },
+    "company_description": {
+      "value": "AI-enabled wearable patch for early detection of atrial fibrillation",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "1",
+      "confidence": "low"
+    },
+    "headquarters": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "fundraising_stage": {
+      "value": "Series A",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high"
+    },
+    "target_raise": {
+      "value": "$12M",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "medium"
+    },
+    "amount_raised_to_date": {
+      "value": "$4M committed",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "medium"
+    },
+    "investment_instrument": {
+      "value": "Series A Preferred",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "medium"
+    },
+    "valuation_or_cap": {
+      "value": "$40M pre-money valuation",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "medium"
+    },
+    "current_revenue": {
+      "value": "Revenue of $450K in research-use contracts over the last",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "5",
+      "confidence": "medium"
+    },
+    "revenue_growth": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "monthly_burn_rate": {
+      "value": "$410K",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "confidence": "medium"
+    },
+    "cash_runway": {
+      "value": "Runway of 24 months",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "medium"
+    },
+    "primary_product_or_technology": {
+      "value": "14-day adhesive ECG patch with on-device arrhythmia detection; Proprietary algorithm: 97% sensitivity in a 410-patient validation study; Cloud dashboard for cardiologists",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "3",
+      "confidence": "low"
+    },
+    "target_market": {
+      "value": "US ambulatory cardiac monitoring market of $2.1B (TAM); SAM of $780M across 1,100 target hospital systems",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "7",
+      "confidence": "low"
+    },
+    "key_traction_milestones": {
+      "value": "Pilot deployments at 3 hospital systems with 1,200 patients enrolled; Revenue of $450K in research-use contracts over the last 12 months; Two health systems signed letters of intent for commercial rollout",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "5",
+      "confidence": "low"
+    },
+    "regulatory_status": {
+      "value": "FDA 510(k) pathway with a cleared predicate device",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "confidence": "low"
+    },
+    "intellectual_property_status": {
+      "value": "James Ortiz, CTO — PhD electrical engineering, 8 patents",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low"
+    },
+    "founders_and_management": {
+      "value": "Priya Natarajan, CEO — former VP Product at a cardiac device company (acquired); James Ortiz, CTO — PhD electrical engineering, 8 patents; Dana Kim, VP Regulatory — led three 510(k) clearances",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low"
+    },
+    "use_of_proceeds": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    }
+  },
+  "investment_category": "life_sciences",
+  "category_confidence": "high",
+  "category_rationale": "Keyword analysis favors Life Sciences (16 signals vs 3 for the next category).",
+  "fundraising_stage": "series_a",
+  "stage_confidence": "high",
+  "assessment_scope": {
+    "scope_type": "pitch_deck_and_supporting_documents",
+    "label": "Pitch deck + supporting documents",
+    "description": "Based on the pitch deck and 3 supporting document(s)."
+  },
+  "overall_score": 45.2,
+  "readiness_classification": "Significant Preparation Required",
+  "score_disclaimer": "This score assesses the submitted evidence and fundraising readiness. It is not a prediction of investment success, a measure of company quality, independent verification, or investment advice.",
+  "assessment_categories": [
+    {
+      "key": "investor_overview",
+      "name": "Investor Overview",
+      "weight": 10.0,
+      "score": 2.81,
+      "percentage": 28.1,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "disclosed": 3,
+        "not_evidenced": 5
+      },
+      "performance_level": "weak",
+      "summary": "3 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "fundraise_mechanics",
+      "name": "Fundraise Mechanics",
+      "weight": 15.0,
+      "score": 5.91,
+      "percentage": 39.4,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "partial": 6,
+        "disclosed": 1,
+        "not_evidenced": 1
+      },
+      "performance_level": "weak",
+      "summary": "1 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "product_technology",
+      "name": "Product / Technology / Science",
+      "weight": 25.0,
+      "score": 10.0,
+      "percentage": 40.0,
+      "applicable_requirements": 6,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "not_evidenced": 3,
+        "partial": 1,
+        "verified_coverage": 2
+      },
+      "performance_level": "moderate",
+      "summary": "2 of 6 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "market_traction",
+      "name": "Market and Traction",
+      "weight": 15.0,
+      "score": 5.7,
+      "percentage": 38.0,
+      "applicable_requirements": 5,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "partial": 1,
+        "not_evidenced": 2,
+        "disclosed": 2
+      },
+      "performance_level": "weak",
+      "summary": "2 of 5 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "financials",
+      "name": "Financials",
+      "weight": 10.0,
+      "score": 6.5,
+      "percentage": 65.0,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "verified_coverage": 4,
+        "partial": 3,
+        "not_evidenced": 1
+      },
+      "performance_level": "moderate",
+      "summary": "4 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "team_execution",
+      "name": "Team and Execution",
+      "weight": 10.0,
+      "score": 5.25,
+      "percentage": 52.5,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "disclosed": 4,
+        "partial": 3,
+        "not_evidenced": 1
+      },
+      "performance_level": "moderate",
+      "summary": "4 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "legal_ip",
+      "name": "Legal and IP",
+      "weight": 15.0,
+      "score": 9.0,
+      "percentage": 60.0,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "verified_coverage": 4,
+        "not_evidenced": 2,
+        "partial": 2
+      },
+      "performance_level": "moderate",
+      "summary": "4 of 8 requirements adequately evidenced (heuristic)."
+    }
+  ],
+  "requirement_assessments": [
+    {
+      "requirement_id": "ov_company_overview",
+      "requirement_name": "Company overview",
+      "assessment_category": "investor_overview",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ov_problem_solution",
+      "requirement_name": "Problem and solution",
+      "assessment_category": "investor_overview",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "2",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ov_investment_thesis",
+      "requirement_name": "Investment thesis",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "ov_market_opportunity",
+      "requirement_name": "Market opportunity",
+      "assessment_category": "investor_overview",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "7",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ov_competitive_positioning",
+      "requirement_name": "Competitive positioning",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare competitive analysis."
+    },
+    {
+      "requirement_id": "ov_business_model",
+      "requirement_name": "Business model",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare pitch deck."
+    },
+    {
+      "requirement_id": "ov_investment_highlights",
+      "requirement_name": "Investment highlights",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "ov_executive_summary",
+      "requirement_name": "Executive summary",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "fm_target_raise",
+      "requirement_name": "Target raise",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide term sheet or round summary."
+    },
+    {
+      "requirement_id": "fm_committed",
+      "requirement_name": "Amount committed or raised to date",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide round summary."
+    },
+    {
+      "requirement_id": "fm_instrument",
+      "requirement_name": "Investment instrument",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide term sheet or safe."
+    },
+    {
+      "requirement_id": "fm_valuation",
+      "requirement_name": "Valuation or valuation cap",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fm_use_of_proceeds",
+      "requirement_name": "Use of proceeds",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide use of proceeds schedule."
+    },
+    {
+      "requirement_id": "fm_runway",
+      "requirement_name": "Cash runway from the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide financial model."
+    },
+    {
+      "requirement_id": "fm_milestones",
+      "requirement_name": "Milestones funded by the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide milestone plan."
+    },
+    {
+      "requirement_id": "fm_future_capital",
+      "requirement_name": "Future capital requirements",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "ls_scientific_hypothesis",
+      "requirement_name": "Scientific hypothesis",
+      "assessment_category": "product_technology",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare scientific overview."
+    },
+    {
+      "requirement_id": "ls_mechanism_of_action",
+      "requirement_name": "Mechanism of action",
+      "assessment_category": "product_technology",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "4",
+      "confidence": "low",
+      "recommended_action": "Provide scientific overview."
+    },
+    {
+      "requirement_id": "ls_preclinical_clinical",
+      "requirement_name": "Preclinical or clinical evidence",
+      "assessment_category": "product_technology",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "CardioSense_Regulatory_Strategy.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_regulatory_pathway",
+      "requirement_name": "Regulatory pathway",
+      "assessment_category": "product_technology",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "CardioSense_Regulatory_Strategy.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_development_roadmap",
+      "requirement_name": "Development roadmap",
+      "assessment_category": "product_technology",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare development plan."
+    },
+    {
+      "requirement_id": "ls_scientific_validation",
+      "requirement_name": "Scientific validation",
+      "assessment_category": "product_technology",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare publications / kol validation."
+    },
+    {
+      "requirement_id": "ls_indication",
+      "requirement_name": "Target indication or patient population",
+      "assessment_category": "market_traction",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "5",
+      "confidence": "low",
+      "recommended_action": "Provide market analysis."
+    },
+    {
+      "requirement_id": "ls_market_economics",
+      "requirement_name": "Market economics",
+      "assessment_category": "market_traction",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare market analysis."
+    },
+    {
+      "requirement_id": "ls_clinical_commercial_validation",
+      "requirement_name": "Clinical or commercial validation",
+      "assessment_category": "market_traction",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (4 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "5",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_reimbursement",
+      "requirement_name": "Reimbursement strategy",
+      "assessment_category": "market_traction",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "6",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_partnering",
+      "requirement_name": "Pharmaceutical or strategic partnering strategy",
+      "assessment_category": "market_traction",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare partnering strategy."
+    },
+    {
+      "requirement_id": "fin_historical",
+      "requirement_name": "Historical financial performance",
+      "assessment_category": "financials",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "CardioSense_Financial_Model_Summary.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_projections",
+      "requirement_name": "Financial projections",
+      "assessment_category": "financials",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (4 keyword matches).",
+      "source_document": "CardioSense_Financial_Model_Summary.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_burn",
+      "requirement_name": "Monthly burn rate",
+      "assessment_category": "financials",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "CardioSense_Financial_Model_Summary.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_cash_position",
+      "requirement_name": "Cash position",
+      "assessment_category": "financials",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": "Provide balance sheet."
+    },
+    {
+      "requirement_id": "fin_runway",
+      "requirement_name": "Runway analysis",
+      "assessment_category": "financials",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide financial model."
+    },
+    {
+      "requirement_id": "fin_revenue_assumptions_ls",
+      "requirement_name": "Commercial revenue assumptions",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_capital_requirements",
+      "requirement_name": "Capital requirements",
+      "assessment_category": "financials",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "CardioSense_Financial_Model_Summary.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_milestone_use_of_funds",
+      "requirement_name": "Milestone-based use of funds",
+      "assessment_category": "financials",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": "Provide use of proceeds schedule."
+    },
+    {
+      "requirement_id": "tm_founders",
+      "requirement_name": "Founder experience",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_management",
+      "requirement_name": "Management team",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "tm_industry_expertise",
+      "requirement_name": "Relevant industry expertise",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "tm_technical_expertise",
+      "requirement_name": "Technical or scientific expertise",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "5",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_role_ownership",
+      "requirement_name": "Role ownership",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_advisory_board",
+      "requirement_name": "Advisory board",
+      "assessment_category": "team_execution",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare advisor bios."
+    },
+    {
+      "requirement_id": "tm_hiring_plan",
+      "requirement_name": "Hiring requirements",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_track_record",
+      "requirement_name": "Execution track record",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "lg_corporate_structure",
+      "requirement_name": "Corporate structure",
+      "assessment_category": "legal_ip",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (2 keyword matches).",
+      "source_document": "CardioSense_Cap_Table.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_cap_table",
+      "requirement_name": "Capitalization table",
+      "assessment_category": "legal_ip",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (4 keyword matches).",
+      "source_document": "CardioSense_Cap_Table.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_ownership_clarity",
+      "requirement_name": "Ownership clarity",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare capitalization table."
+    },
+    {
+      "requirement_id": "lg_ip_ownership",
+      "requirement_name": "Intellectual property ownership",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare ip assignment / license agreements."
+    },
+    {
+      "requirement_id": "lg_patent_status",
+      "requirement_name": "Patent status",
+      "assessment_category": "legal_ip",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide patent portfolio summary."
+    },
+    {
+      "requirement_id": "lg_employee_equity",
+      "requirement_name": "Employee equity arrangements",
+      "assessment_category": "legal_ip",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (4 keyword matches).",
+      "source_document": "CardioSense_Cap_Table.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_material_contracts",
+      "requirement_name": "Material contracts",
+      "assessment_category": "legal_ip",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "5",
+      "confidence": "low",
+      "recommended_action": "Provide material contracts."
+    },
+    {
+      "requirement_id": "lg_regulatory_docs",
+      "requirement_name": "Regulatory documentation",
+      "assessment_category": "legal_ip",
+      "evidence_status": "verified_coverage",
+      "evidence_summary": "Relevant content found in supporting document (3 keyword matches).",
+      "source_document": "CardioSense_Regulatory_Strategy.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low",
+      "recommended_action": null
+    }
+  ],
+  "critical_gaps": [
+    {
+      "requirement_id": "ls_scientific_validation",
+      "requirement_name": "Scientific validation",
+      "assessment_category": "product_technology",
+      "evidence_status": "not_evidenced"
+    },
+    {
+      "requirement_id": "lg_ip_ownership",
+      "requirement_name": "Intellectual property ownership",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced"
+    }
+  ],
+  "evidence_references": [
+    {
+      "claim": "Revenue of $450K in research-use contracts over the last 12 months",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "5",
+      "excerpt": null
+    },
+    {
+      "claim": "US ambulatory cardiac monitoring market of $2.1B (TAM)",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "7",
+      "excerpt": null
+    },
+    {
+      "claim": "SAM of $780M across 1,100 target hospital systems",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "7",
+      "excerpt": null
+    },
+    {
+      "claim": "Monthly burn of $410K; cash on hand $2.6M",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "excerpt": null
+    },
+    {
+      "claim": "Financial model projects $6.8M revenue in 2028 (company projection)",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "8",
+      "excerpt": null
+    },
+    {
+      "claim": "Raising $12M Series A Preferred at a $40M pre-money valuation",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "excerpt": null
+    },
+    {
+      "claim": "$4M committed from existing investors",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "excerpt": null
+    },
+    {
+      "claim": "Runway of 24 months to $5M ARR milestone",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "10",
+      "excerpt": null
+    },
+    {
+      "claim": "Historical: 2025 revenue $210K; 2026 revenue $450K (income statement attached)",
+      "source_document": "CardioSense_Financial_Model_Summary.pdf",
+      "source_page_or_slide": "1",
+      "excerpt": null
+    },
+    {
+      "claim": "Monthly burn $410K; cash on hand $2.6M; runway of 24 months post-close",
+      "source_document": "CardioSense_Financial_Model_Summary.pdf",
+      "source_page_or_slide": "1",
+      "excerpt": null
+    }
+  ],
+  "document_inventory": [
+    {
+      "document_name": "CardioSense_SeriesA_Deck.pptx",
+      "document_type": "Pitch deck",
+      "status": "provided",
+      "role": "pitch_deck",
+      "notes": null
+    },
+    {
+      "document_name": "CardioSense_Cap_Table.pdf",
+      "document_type": "Supporting document",
+      "status": "provided",
+      "role": "supporting",
+      "notes": null
+    },
+    {
+      "document_name": "CardioSense_Regulatory_Strategy.pdf",
+      "document_type": "Supporting document",
+      "status": "provided",
+      "role": "supporting",
+      "notes": null
+    },
+    {
+      "document_name": "CardioSense_Financial_Model_Summary.pdf",
+      "document_type": "Supporting document",
+      "status": "provided",
+      "role": "supporting",
+      "notes": null
+    }
+  ],
+  "coverage_summary": {
+    "documents_uploaded": 4,
+    "supporting_documents_uploaded": 3,
+    "requirements_evaluated": 51,
+    "requirements_covered": 20,
+    "requirements_verified": 10,
+    "requirements_disclosed": 10,
+    "requirements_partial": 16,
+    "requirements_referenced": 0,
+    "requirements_not_evidenced": 15,
+    "requirements_not_applicable": 0,
+    "recommended_document_range": [
+      25,
+      40
+    ],
+    "additional_documents_recommended": 24,
+    "largest_mismatch": "4 documents were submitted, yet only 20 of 51 requirements are covered; volume is not translating into decision-useful evidence, most notably in Product / Technology / Science (10.0/25)."
+  },
+  "investor_strengths": [
+    {
+      "title": "Well-evidenced financials",
+      "detail": "4 of 8 requirements addressed, including historical financial performance.",
+      "source_document": "CardioSense_Financial_Model_Summary.pdf",
+      "source_page_or_slide": "1"
+    },
+    {
+      "title": "Well-evidenced team and execution",
+      "detail": "4 of 8 requirements addressed, including founder experience.",
+      "source_document": "CardioSense_SeriesA_Deck.pptx",
+      "source_page_or_slide": "9"
+    },
+    {
+      "title": "Well-evidenced legal and ip",
+      "detail": "4 of 8 requirements addressed, including corporate structure.",
+      "source_document": "CardioSense_Cap_Table.pdf",
+      "source_page_or_slide": "1"
+    }
+  ],
+  "investor_red_flags": [
+    {
+      "title": "Scientific validation not evidenced",
+      "detail": "No substantiated scientific validation in the submitted materials; investors may pause diligence.",
+      "finding_type": "information_gap",
+      "source_document": null,
+      "source_page_or_slide": null
+    },
+    {
+      "title": "Intellectual property ownership not evidenced",
+      "detail": "No substantiated intellectual property ownership in the submitted materials; investors may pause diligence.",
+      "finding_type": "information_gap",
+      "source_document": null,
+      "source_page_or_slide": null
+    }
+  ],
+  "priority_recommendations": [
+    {
+      "priority": "critical",
+      "material": "Publications / KOL validation",
+      "investor_rationale": "Substantiates scientific validation, currently not evidenced.",
+      "expected_impact": "Removes a potential investment blocker.",
+      "assessment_category": "product_technology"
+    },
+    {
+      "priority": "critical",
+      "material": "IP assignment / license agreements",
+      "investor_rationale": "Substantiates intellectual property ownership, currently not evidenced.",
+      "expected_impact": "Removes a potential investment blocker.",
+      "assessment_category": "legal_ip"
+    },
+    {
+      "priority": "high",
+      "material": "Term sheet or round summary",
+      "investor_rationale": "Substantiates target raise, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "high",
+      "material": "Term sheet or SAFE",
+      "investor_rationale": "Substantiates investment instrument, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "high",
+      "material": "Use of proceeds schedule",
+      "investor_rationale": "Substantiates use of proceeds, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    }
+  ],
+  "executive_assessment": "CardioSense Medical adequately evidences 20 of 51 stage-relevant fundraising requirements in the submitted materials. The most material gap is scientific validation. Next step: close the critical checklist items before broad investor outreach.",
+  "analysis_limitations": [
+    "DEMONSTRATION MODE: generated by keyword heuristics, not AI analysis.",
+    "Keyword heuristics cannot judge the quality or sufficiency of evidence."
+  ]
+}

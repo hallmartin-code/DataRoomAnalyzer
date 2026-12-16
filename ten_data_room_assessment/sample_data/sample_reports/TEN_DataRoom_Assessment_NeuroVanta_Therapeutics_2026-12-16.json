@@ -1,0 +1,949 @@
+{
+  "metadata": {
+    "assessment_date": "2026-12-16",
+    "generated_at": "2026-12-16T09:09:22",
+    "app_version": "1.0.0",
+    "model": "demo-heuristics",
+    "demo_mode": true,
+    "stage_overridden": false,
+    "category_overridden": false,
+    "extraction_warnings": [
+      "Demonstration mode: results use keyword heuristics, not AI analysis."
+    ]
+  },
+  "company_information": {
+    "company_name": {
+      "value": "NeuroVanta Therapeutics",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "medium"
+    },
+    "company_website": {
+      "value": "www.neurovanta.bio",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "medium"
+    },
+    "industry": {
+      "value": "Life Sciences",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "investment_category": {
+      "value": "Life Sciences",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high"
+    },
+    "company_description": {
+      "value": "Small-molecule therapeutics restoring synaptic function in ALS",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "1",
+      "confidence": "low"
+    },
+    "headquarters": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "fundraising_stage": {
+      "value": "Seed",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high"
+    },
+    "target_raise": {
+      "value": "$3.0M",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "medium"
+    },
+    "amount_raised_to_date": {
+      "value": "$750K committed",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "medium"
+    },
+    "investment_instrument": {
+      "value": "SAFE",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "medium"
+    },
+    "valuation_or_cap": {
+      "value": "$15M valuation cap",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "medium"
+    },
+    "current_revenue": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "revenue_growth": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "monthly_burn_rate": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "cash_runway": {
+      "value": "18 months of runway",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "medium"
+    },
+    "primary_product_or_technology": {
+      "value": "Oral small molecule targeting the TDP-43 aggregation pathway; Mechanism of action: stabilizes TDP-43 and restores nuclear localization; Scientific rationale based on 12 years of academic research",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "3",
+      "confidence": "low"
+    },
+    "target_market": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "key_traction_milestones": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    },
+    "regulatory_status": {
+      "value": "Pre-IND meeting with FDA targeted for Q2 2027",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "5",
+      "confidence": "low"
+    },
+    "intellectual_property_status": {
+      "value": "Exclusive license agreement with Northgate University",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "7",
+      "confidence": "low"
+    },
+    "founders_and_management": {
+      "value": "Dr. Elena Ward, CEO — PhD neuroscience, former director at a mid-size biotech; Dr. Marcus Lee, CSO — 15 years in neurodegeneration research; Scientific advisory board of three ALS clinicians",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low"
+    },
+    "use_of_proceeds": {
+      "value": null,
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low"
+    }
+  },
+  "investment_category": "life_sciences",
+  "category_confidence": "high",
+  "category_rationale": "Keyword analysis favors Life Sciences (13 signals vs 0 for the next category).",
+  "fundraising_stage": "seed",
+  "stage_confidence": "high",
+  "assessment_scope": {
+    "scope_type": "preliminary_pitch_deck",
+    "label": "Preliminary pitch-deck-based assessment",
+    "description": "Based on the pitch deck only; no supporting data room documents were provided."
+  },
+  "overall_score": 37.5,
+  "readiness_classification": "Insufficient Evidence",
+  "score_disclaimer": "This score assesses the submitted evidence and fundraising readiness. It is not a prediction of investment success, a measure of company quality, independent verification, or investment advice.",
+  "assessment_categories": [
+    {
+      "key": "investor_overview",
+      "name": "Investor Overview",
+      "weight": 10.0,
+      "score": 0.94,
+      "percentage": 9.4,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "not_evidenced": 7,
+        "disclosed": 1
+      },
+      "performance_level": "weak",
+      "summary": "1 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "fundraise_mechanics",
+      "name": "Fundraise Mechanics",
+      "weight": 15.0,
+      "score": 7.22,
+      "percentage": 48.1,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "disclosed": 3,
+        "partial": 4,
+        "not_evidenced": 1
+      },
+      "performance_level": "moderate",
+      "summary": "3 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "product_technology",
+      "name": "Product / Technology / Science",
+      "weight": 25.0,
+      "score": 15.62,
+      "percentage": 62.5,
+      "applicable_requirements": 6,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "disclosed": 5,
+        "not_evidenced": 1
+      },
+      "performance_level": "moderate",
+      "summary": "5 of 6 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "market_traction",
+      "name": "Market and Traction",
+      "weight": 15.0,
+      "score": 1.65,
+      "percentage": 11.0,
+      "applicable_requirements": 5,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "partial": 1,
+        "not_evidenced": 3,
+        "referenced": 1
+      },
+      "performance_level": "weak",
+      "summary": "0 of 5 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "financials",
+      "name": "Financials",
+      "weight": 10.0,
+      "score": 3.75,
+      "percentage": 37.5,
+      "applicable_requirements": 6,
+      "not_applicable_requirements": 2,
+      "status_counts": {
+        "not_applicable": 2,
+        "disclosed": 3,
+        "not_evidenced": 3
+      },
+      "performance_level": "weak",
+      "summary": "3 of 6 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "team_execution",
+      "name": "Team and Execution",
+      "weight": 10.0,
+      "score": 4.25,
+      "percentage": 42.5,
+      "applicable_requirements": 8,
+      "not_applicable_requirements": 0,
+      "status_counts": {
+        "disclosed": 4,
+        "not_evidenced": 3,
+        "partial": 1
+      },
+      "performance_level": "moderate",
+      "summary": "4 of 8 requirements adequately evidenced (heuristic)."
+    },
+    {
+      "key": "legal_ip",
+      "name": "Legal and IP",
+      "weight": 15.0,
+      "score": 4.07,
+      "percentage": 27.1,
+      "applicable_requirements": 7,
+      "not_applicable_requirements": 1,
+      "status_counts": {
+        "not_evidenced": 4,
+        "disclosed": 2,
+        "not_applicable": 1,
+        "partial": 1
+      },
+      "performance_level": "weak",
+      "summary": "2 of 7 requirements adequately evidenced (heuristic)."
+    }
+  ],
+  "requirement_assessments": [
+    {
+      "requirement_id": "ov_company_overview",
+      "requirement_name": "Company overview",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare pitch deck."
+    },
+    {
+      "requirement_id": "ov_problem_solution",
+      "requirement_name": "Problem and solution",
+      "assessment_category": "investor_overview",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "2",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ov_investment_thesis",
+      "requirement_name": "Investment thesis",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "ov_market_opportunity",
+      "requirement_name": "Market opportunity",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare market analysis."
+    },
+    {
+      "requirement_id": "ov_competitive_positioning",
+      "requirement_name": "Competitive positioning",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare competitive analysis."
+    },
+    {
+      "requirement_id": "ov_business_model",
+      "requirement_name": "Business model",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare pitch deck."
+    },
+    {
+      "requirement_id": "ov_investment_highlights",
+      "requirement_name": "Investment highlights",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "ov_executive_summary",
+      "requirement_name": "Executive summary",
+      "assessment_category": "investor_overview",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare executive summary."
+    },
+    {
+      "requirement_id": "fm_target_raise",
+      "requirement_name": "Target raise",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fm_committed",
+      "requirement_name": "Amount committed or raised to date",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide round summary."
+    },
+    {
+      "requirement_id": "fm_instrument",
+      "requirement_name": "Investment instrument",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide term sheet or safe."
+    },
+    {
+      "requirement_id": "fm_valuation",
+      "requirement_name": "Valuation or valuation cap",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fm_use_of_proceeds",
+      "requirement_name": "Use of proceeds",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide use of proceeds schedule."
+    },
+    {
+      "requirement_id": "fm_runway",
+      "requirement_name": "Cash runway from the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fm_milestones",
+      "requirement_name": "Milestones funded by the round",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": "Provide milestone plan."
+    },
+    {
+      "requirement_id": "fm_future_capital",
+      "requirement_name": "Future capital requirements",
+      "assessment_category": "fundraise_mechanics",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "ls_scientific_hypothesis",
+      "requirement_name": "Scientific hypothesis",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_mechanism_of_action",
+      "requirement_name": "Mechanism of action",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_preclinical_clinical",
+      "requirement_name": "Preclinical or clinical evidence",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (5 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "4",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_regulatory_pathway",
+      "requirement_name": "Regulatory pathway",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (5 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "5",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_development_roadmap",
+      "requirement_name": "Development roadmap",
+      "assessment_category": "product_technology",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "6",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "ls_scientific_validation",
+      "requirement_name": "Scientific validation",
+      "assessment_category": "product_technology",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare publications / kol validation."
+    },
+    {
+      "requirement_id": "ls_indication",
+      "requirement_name": "Target indication or patient population",
+      "assessment_category": "market_traction",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "2",
+      "confidence": "low",
+      "recommended_action": "Provide market analysis."
+    },
+    {
+      "requirement_id": "ls_market_economics",
+      "requirement_name": "Market economics",
+      "assessment_category": "market_traction",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare market analysis."
+    },
+    {
+      "requirement_id": "ls_clinical_commercial_validation",
+      "requirement_name": "Clinical or commercial validation",
+      "assessment_category": "market_traction",
+      "evidence_status": "referenced",
+      "evidence_summary": "Clinical data summary is referenced but was not provided.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Provide clinical data summary."
+    },
+    {
+      "requirement_id": "ls_reimbursement",
+      "requirement_name": "Reimbursement strategy",
+      "assessment_category": "market_traction",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare reimbursement strategy."
+    },
+    {
+      "requirement_id": "ls_partnering",
+      "requirement_name": "Pharmaceutical or strategic partnering strategy",
+      "assessment_category": "market_traction",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare partnering strategy."
+    },
+    {
+      "requirement_id": "fin_historical",
+      "requirement_name": "Historical financial performance",
+      "assessment_category": "financials",
+      "evidence_status": "not_applicable",
+      "evidence_summary": "Not applicable for this investment category or fundraising stage.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_projections",
+      "requirement_name": "Financial projections",
+      "assessment_category": "financials",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (4 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "5",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_burn",
+      "requirement_name": "Monthly burn rate",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_cash_position",
+      "requirement_name": "Cash position",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare balance sheet."
+    },
+    {
+      "requirement_id": "fin_runway",
+      "requirement_name": "Runway analysis",
+      "assessment_category": "financials",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_revenue_assumptions_ls",
+      "requirement_name": "Commercial revenue assumptions",
+      "assessment_category": "financials",
+      "evidence_status": "not_applicable",
+      "evidence_summary": "Not applicable for this investment category or fundraising stage.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "fin_capital_requirements",
+      "requirement_name": "Capital requirements",
+      "assessment_category": "financials",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare financial model."
+    },
+    {
+      "requirement_id": "fin_milestone_use_of_funds",
+      "requirement_name": "Milestone-based use of funds",
+      "assessment_category": "financials",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_founders",
+      "requirement_name": "Founder experience",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_management",
+      "requirement_name": "Management team",
+      "assessment_category": "team_execution",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare team bios."
+    },
+    {
+      "requirement_id": "tm_industry_expertise",
+      "requirement_name": "Relevant industry expertise",
+      "assessment_category": "team_execution",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": "Provide team bios."
+    },
+    {
+      "requirement_id": "tm_technical_expertise",
+      "requirement_name": "Technical or scientific expertise",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "3",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_role_ownership",
+      "requirement_name": "Role ownership",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_advisory_board",
+      "requirement_name": "Advisory board",
+      "assessment_category": "team_execution",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "8",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "tm_hiring_plan",
+      "requirement_name": "Hiring requirements",
+      "assessment_category": "team_execution",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare hiring plan."
+    },
+    {
+      "requirement_id": "tm_track_record",
+      "requirement_name": "Execution track record",
+      "assessment_category": "team_execution",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare team bios."
+    },
+    {
+      "requirement_id": "lg_corporate_structure",
+      "requirement_name": "Corporate structure",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare certificate of incorporation."
+    },
+    {
+      "requirement_id": "lg_cap_table",
+      "requirement_name": "Capitalization table",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare capitalization table."
+    },
+    {
+      "requirement_id": "lg_ownership_clarity",
+      "requirement_name": "Ownership clarity",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare capitalization table."
+    },
+    {
+      "requirement_id": "lg_ip_ownership",
+      "requirement_name": "Intellectual property ownership",
+      "assessment_category": "legal_ip",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (2 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "7",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_patent_status",
+      "requirement_name": "Patent status",
+      "assessment_category": "legal_ip",
+      "evidence_status": "disclosed",
+      "evidence_summary": "Addressed in the pitch deck (3 keyword matches).",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "7",
+      "confidence": "low",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_employee_equity",
+      "requirement_name": "Employee equity arrangements",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_evidenced",
+      "evidence_summary": "No relevant information found in the submitted materials.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "low",
+      "recommended_action": "Prepare equity incentive plan."
+    },
+    {
+      "requirement_id": "lg_material_contracts",
+      "requirement_name": "Material contracts",
+      "assessment_category": "legal_ip",
+      "evidence_status": "not_applicable",
+      "evidence_summary": "Not applicable for this investment category or fundraising stage.",
+      "source_document": null,
+      "source_page_or_slide": null,
+      "confidence": "high",
+      "recommended_action": null
+    },
+    {
+      "requirement_id": "lg_regulatory_docs",
+      "requirement_name": "Regulatory documentation",
+      "assessment_category": "legal_ip",
+      "evidence_status": "partial",
+      "evidence_summary": "Briefly mentioned in the pitch deck.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "6",
+      "confidence": "low",
+      "recommended_action": "Provide regulatory correspondence / qms."
+    }
+  ],
+  "critical_gaps": [],
+  "evidence_references": [
+    {
+      "claim": "• We are raising $3.0M on a SAFE with a $15M valuation cap",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "excerpt": null
+    },
+    {
+      "claim": "• $750K committed from angel investors",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "excerpt": null
+    },
+    {
+      "claim": "• Funds 18 months of runway to pre-IND milestone",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "9",
+      "excerpt": null
+    }
+  ],
+  "document_inventory": [
+    {
+      "document_name": "NeuroVanta_Seed_Deck.pdf",
+      "document_type": "Pitch deck",
+      "status": "provided",
+      "role": "pitch_deck",
+      "notes": null
+    }
+  ],
+  "coverage_summary": {
+    "documents_uploaded": 1,
+    "supporting_documents_uploaded": 0,
+    "requirements_evaluated": 48,
+    "requirements_covered": 18,
+    "requirements_verified": 0,
+    "requirements_disclosed": 18,
+    "requirements_partial": 7,
+    "requirements_referenced": 1,
+    "requirements_not_evidenced": 22,
+    "requirements_not_applicable": 3,
+    "recommended_document_range": [
+      15,
+      25
+    ],
+    "additional_documents_recommended": 24,
+    "largest_mismatch": "With only the pitch deck submitted, Market and Traction shows the largest gap: 1.6 of 15 points (13.3 points unrealized)."
+  },
+  "investor_strengths": [
+    {
+      "title": "Well-evidenced product",
+      "detail": "5 of 6 requirements addressed, including scientific hypothesis.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "3"
+    },
+    {
+      "title": "Well-evidenced financials",
+      "detail": "3 of 6 requirements addressed, including financial projections.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "5"
+    },
+    {
+      "title": "Well-evidenced team and execution",
+      "detail": "4 of 8 requirements addressed, including founder experience.",
+      "source_document": "NeuroVanta_Seed_Deck.pdf",
+      "source_page_or_slide": "8"
+    }
+  ],
+  "investor_red_flags": [],
+  "priority_recommendations": [
+    {
+      "priority": "high",
+      "material": "Term sheet or SAFE",
+      "investor_rationale": "Substantiates investment instrument, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "high",
+      "material": "Use of proceeds schedule",
+      "investor_rationale": "Substantiates use of proceeds, currently partial.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    },
+    {
+      "priority": "high",
+      "material": "Preclinical / clinical data package",
+      "investor_rationale": "Substantiates preclinical or clinical evidence, currently disclosed.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "product_technology"
+    },
+    {
+      "priority": "high",
+      "material": "Regulatory strategy memo",
+      "investor_rationale": "Substantiates regulatory pathway, currently disclosed.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "product_technology"
+    },
+    {
+      "priority": "high",
+      "material": "Term sheet or round summary",
+      "investor_rationale": "Substantiates target raise, currently disclosed.",
+      "expected_impact": "Strengthens investor conviction in this area.",
+      "assessment_category": "fundraise_mechanics"
+    }
+  ],
+  "executive_assessment": "NeuroVanta Therapeutics adequately evidences 18 of 48 stage-relevant fundraising requirements in the submitted materials. The most material gap is scientific validation. Next step: close the critical checklist items before broad investor outreach.",
+  "analysis_limitations": [
+    "DEMONSTRATION MODE: generated by keyword heuristics, not AI analysis.",
+    "Preliminary assessment: only the pitch deck was submitted.",
+    "Keyword heuristics cannot judge the quality or sufficiency of evidence."
+  ]
+}

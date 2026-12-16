@@ -1,0 +1,36 @@
+[server]
+# Streamlit's own upload cap (MB). Keep in step with MAX_FILE_SIZE_MB, which the app also enforces.
+maxUploadSize = 50
+# Serve ./static (public assets such as the favicon) at /app/static/
+enableStaticServing = true
+
+[client]
+# Hide developer menu items (Deploy, rerun, settings) from users
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+# Dark navy UI with official TEN accents (see assets/ui.css).
+base = "dark"
+primaryColor = "#ED5644"
+backgroundColor = "#0B1526"
+secondaryBackgroundColor = "#16283F"
+textColor = "#F3F6FA"
+linkColor = "#4FC4D6"
+borderColor = "#1E354F"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "12px"
+codeBackgroundColor = "#0B1526"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Sora:https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+headingFontWeights = [700, 700, 600]
+headingFontSizes = ["2rem", "1.45rem", "1.15rem"]
+chartCategoricalColors = ["#ED5644", "#4FC4D6", "#F1A31F", "#C4D0E0", "#7E90A8"]
+
+[theme.sidebar]
+backgroundColor = "#101E33"
+secondaryBackgroundColor = "#16283F"
