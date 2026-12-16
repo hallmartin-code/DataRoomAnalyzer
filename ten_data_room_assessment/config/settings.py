@@ -78,6 +78,8 @@ class Settings:
     # --- Document handling -------------------------------------------------
     max_file_size_mb: int = 300
     max_supporting_documents: int = 15
+    # Total uncompressed size read out of all ZIP uploads in one run (zip-bomb guard)
+    max_archive_total_mb: int = 1000
     max_prompt_characters: int = 600_000
     max_images: int = 20
     low_text_threshold_chars: int = 80
@@ -108,6 +110,10 @@ class Settings:
     @property
     def max_file_size_bytes(self) -> int:
         return self.max_file_size_mb * 1024 * 1024
+
+    @property
+    def max_archive_total_bytes(self) -> int:
+        return self.max_archive_total_mb * 1024 * 1024
 
 
 def _optional_font(name: str, default_file: str) -> Path | None:
@@ -144,6 +150,7 @@ def get_settings() -> Settings:
         email_timeout_seconds=_env_float("EMAIL_TIMEOUT_SECONDS", 30.0),
         max_file_size_mb=_env_int("MAX_FILE_SIZE_MB", 300),
         max_supporting_documents=_env_int("MAX_SUPPORTING_DOCUMENTS", 15),
+        max_archive_total_mb=_env_int("MAX_ARCHIVE_TOTAL_MB", 1000),
         max_prompt_characters=_env_int("MAX_PROMPT_CHARACTERS", 600_000),
         max_images=_env_int("MAX_VISION_IMAGES", 20),
         low_text_threshold_chars=_env_int("LOW_TEXT_THRESHOLD_CHARS", 80),

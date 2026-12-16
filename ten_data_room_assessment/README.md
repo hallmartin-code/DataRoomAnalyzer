@@ -59,7 +59,8 @@ Example reports generated in demo mode are in `sample_data/sample_reports/`.
 
 ## Using the app
 
-1. **Upload materials.** Add the pitch deck (PDF, PPTX or PPT) and any supporting documents. Optionally set a
+1. **Upload materials.** Add the pitch deck (PDF, PPTX or PPT) and any supporting documents. Either box
+   also takes ZIP archives (see [ZIP uploads](#zip-uploads)). Optionally set a
    company name, category or stage override.
 2. **Extract company information.** The app reads the documents and identifies the company, investment
    category and fundraising stage.
@@ -76,6 +77,20 @@ Example reports generated in demo mode are in `sample_data/sample_reports/`.
    TEN_DataRoom_Assessment_CompanyName_YYYY-MM-DD.pdf
    TEN_DataRoom_Assessment_CompanyName_YYYY-MM-DD.json
    ```
+
+### ZIP uploads
+
+Either upload box accepts `.zip` archives. Archives are unpacked in memory, and nothing is written to disk.
+
+- **What is used:** PDF, PPTX and PPT files at any folder depth. Each archive file is checked like a normal
+  upload.
+- **What is skipped:** other formats, nested archives, password-protected entries, system files
+  (`__MACOSX`, `.DS_Store`, `~$` lock files) and anything above `MAX_FILE_SIZE_MB`. Each skipped group is
+  reported as a warning.
+- **A ZIP in the pitch-deck box:** the first file whose name contains *deck*, *pitch*, *investor* or
+  *presentation* (else the first file) becomes the pitch deck. The other files become data room documents.
+- **Limits:** archive files count toward `MAX_SUPPORTING_DOCUMENTS`. The total uncompressed size read from
+  all archives in one run is capped by `MAX_ARCHIVE_TOTAL_MB`, which protects against zip bombs.
 
 ### Headless / batch use
 
@@ -161,6 +176,7 @@ See `.env.example` for every option. The key ones:
 | `ANTHROPIC_STRUCTURED_OUTPUTS` | `true` | Constrains output to the JSON schema; turns itself off if the API rejects it |
 | `ANTHROPIC_SERVER_FALLBACK` | `true` | If the model declines, re-runs the request on a fallback model; turns itself off if rejected |
 | `MAX_FILE_SIZE_MB` | `300` | Per-file upload limit (keep `server.maxUploadSize` in `.streamlit/config.toml` equal) |
+| `MAX_ARCHIVE_TOTAL_MB` | `1000` | Total uncompressed size read from ZIP uploads in one run |
 | `MAX_PROMPT_CHARACTERS` | `600000` | Text budget sent to the AI; anything over it is reported as truncated, never silently dropped |
 | `MAX_VISION_IMAGES` | `20` | Image-based slides sent for visual analysis |
 | `STORE_UPLOADS` | `false` | Persist uploads to `output/uploads/` |

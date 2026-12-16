@@ -135,12 +135,18 @@ with st.container(key="card-upload"):
             icon="⚠️",
         )
 
-    deck_file = st.file_uploader("Pitch deck · required", type=["pdf", "pptx", "ppt"], key="deck")
+    deck_file = st.file_uploader(
+        "Pitch deck · required", type=["pdf", "pptx", "ppt", "zip"], key="deck",
+        help="A PDF, PPTX or PPT deck, or a ZIP of your materials. In a ZIP, the first file named like a deck "
+             "(deck, pitch, investor, presentation) is used as the pitch deck and the rest become data room "
+             "documents.",
+    )
     supporting_files = st.file_uploader(
-        "Data room documents · optional, multiple files", type=["pdf", "pptx", "ppt"],
+        "Data room documents · optional, multiple files", type=["pdf", "pptx", "ppt", "zip"],
         accept_multiple_files=True, key="supporting",
         help=f"Up to {settings.max_supporting_documents} files: financial model, cap table, term sheet, "
-             "IP filings, customer contracts and similar diligence materials.",
+             "IP filings, customer contracts and similar diligence materials. ZIP archives are unpacked "
+             "and their PDF, PPTX and PPT files are used.",
     ) or []
 
     with st.expander("Options: company name, category and stage"):
@@ -166,7 +172,7 @@ with st.container(key="card-upload"):
         _reset("prepared", "result")
         with st.status("Extracting documents and company information…", expanded=True) as status:
             try:
-                st.write(f"Reading {1 + len(supporting_files)} document(s)…")
+                st.write(f"Reading {1 + len(supporting_files)} upload(s)…")
                 prepared = prepare(
                     UploadedFile(deck_file.name, deck_file.getvalue()),
                     [UploadedFile(f.name, f.getvalue()) for f in supporting_files],

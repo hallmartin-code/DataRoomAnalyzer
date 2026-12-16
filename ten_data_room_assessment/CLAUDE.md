@@ -35,6 +35,10 @@
   - AI strings pass through `sanitize_model`.
   - Every string placed in a ReportLab `Paragraph` must go through `escape()` (`_p` helper).
   - Never log document content or keys.
+  - ZIP uploads (`document_extractor.expand_archive`) are read in memory and never written to disk.
+    Entry names are flattened to base names, and each entry is read with a hard byte cap (per-file limit,
+    plus a shared `MAX_ARCHIVE_TOTAL_MB` budget). Nested and encrypted entries are skipped. Keep these
+    guards.
 
 ## AI integration (`src/ai_analyzer.py`)
 - The model comes from `ANTHROPIC_MODEL` (default `claude-opus-5-5`). Effort is set with

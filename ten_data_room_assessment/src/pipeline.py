@@ -155,7 +155,7 @@ def notify_result(result: CompletedAssessment, settings: Settings, framework: Fr
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="TEN Capital fundraising readiness assessment (headless).")
-    parser.add_argument("deck", type=Path, help="Pitch deck (.pdf, .pptx or .ppt)")
+    parser.add_argument("deck", type=Path, help="Pitch deck (.pdf, .pptx, .ppt, or a .zip that contains it)")
     parser.add_argument("--supporting", type=Path, nargs="*", default=[], help="Supporting documents")
     parser.add_argument("--stage", choices=["seed", "series_a"], help="Override the fundraising stage")
     parser.add_argument("--category", choices=[c.value for c in InvestmentCategory], help="Override the category")
