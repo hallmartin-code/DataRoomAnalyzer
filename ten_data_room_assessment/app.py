@@ -1,4 +1,4 @@
-"""TEN Capital — Fundraising-First Data Room Assessment (Streamlit UI).
+"""TEN Capital — Dataroom Analyzer (Streamlit UI for the fundraising-first data room assessment).
 
 Run with:  streamlit run app.py
 """
@@ -24,9 +24,10 @@ from src.validators import AssessmentError
 settings = get_settings()
 # Public assets live in static/ (served at /app/static/... via server.enableStaticServing).
 FAVICON = PROJECT_ROOT / "static" / "favicon.png"
+APP_TITLE = "Dataroom Analyzer"
 
 st.set_page_config(
-    page_title="TEN Capital | Data Room Assessment",
+    page_title=f"{APP_TITLE} | TEN Capital",
     page_icon=str(FAVICON) if FAVICON.exists() else None,
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -52,7 +53,11 @@ def _brand() -> None:
     # The official logo only. If the file is missing, show the name in text; never draw a substitute mark.
     plate = (f'<span class="ten-brand-plate"><img src="data:image/png;base64,{LOGO_B64}" alt="TEN Capital Network"></span>'
              if LOGO_B64 else '<span class="ten-h2">TEN Capital Network</span>')
-    _html(f'<div class="ten-brand">{plate}<span class="ten-brand-text">Data Room Assessment</span></div>')
+    _html(f'<div class="ten-brand">{plate}<span class="ten-brand-text">{APP_TITLE}</span></div>')
+
+
+def _title_html() -> str:
+    return '<div class="ten-h1" style="margin-top:14px;">Dataroom <span class="to">Analyzer</span></div>'
 
 
 def _section(eyebrow: str, title: str, subtitle: str | None = None) -> None:
@@ -73,17 +78,25 @@ def _require_access() -> None:
     if not settings.app_password:
         if settings.hosted and not settings.demo_mode:
             _brand()
-            st.error(
-                "This deployment has an Anthropic API key but no `APP_PASSWORD`. "
-                "Set `APP_PASSWORD` in the hosting service's variables to enable access."
-            )
+            with st.container(key="card-setup"):
+                _html('<div class="ten-eyebrow">Setup required</div>' + _title_html()
+                      + '<p class="ten-lede">The analyzer is locked because this deployment has an Anthropic API '
+                        "key but no access password. Without one, anyone with the link could run analyses on "
+                        "your API credit.</p>")
+                st.markdown(
+                    "**To unlock it:** in Railway, open this service → **Variables** → **New Variable**, "
+                    "add `APP_PASSWORD` with a password of your choice, and save. The app restarts in about a "
+                    "minute and shows a sign-in box; after signing in you get the upload page."
+                )
+            _footer()
             st.stop()
         return
     if st.session_state.get("_authenticated"):
         return
     _brand()
     with st.container(key="card-login"):
-        _section("Restricted access", "Sign in", "Enter the shared password to use the assessment tool.")
+        _html('<div class="ten-eyebrow">Restricted access</div>' + _title_html()
+              + '<p class="ten-lede">Enter the shared password to use the analyzer.</p>')
         with st.form("login", border=False):
             supplied = st.text_input("Password", type="password")
             if st.form_submit_button("Sign in", type="primary", width="stretch"):
@@ -153,11 +166,10 @@ with st.container(key="card-upload"):
              else f'<span class="ten-badge">Claude · {html.escape(settings.model)}</span>')
     _html(
         f'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">'
-        f'<div class="ten-eyebrow" style="margin:0;">Data Room Analyzer</div>{badge}</div>'
-        '<div class="ten-h1" style="margin-top:14px;">Pitch Deck<span class="arrow">&rarr;</span>'
-        '<span class="to">Investor Readiness One&#8209;Pager</span></div>'
-        '<p class="ten-lede">Upload a pitch deck and any data room documents. Claude reviews the evidence, '
-        "TEN's framework scores it, and you get a one-page fundraising readiness report.</p>"
+        f'<div class="ten-eyebrow" style="margin:0;">TEN Capital · Fundraising readiness</div>{badge}</div>'
+        + _title_html()
+        + '<p class="ten-lede">Upload a pitch deck and your data room documents. Claude reviews the evidence, '
+        "TEN's framework scores it, and you get a one-page investor readiness report.</p>"
     )
     if settings.demo_mode:
         st.warning(
@@ -168,9 +180,10 @@ with st.container(key="card-upload"):
 
     deck_file = st.file_uploader("Pitch deck · required", type=["pdf", "pptx", "ppt"], key="deck")
     supporting_files = st.file_uploader(
-        "Supporting data room documents · optional", type=["pdf", "pptx", "ppt"],
+        "Data room documents · optional, multiple files", type=["pdf", "pptx", "ppt"],
         accept_multiple_files=True, key="supporting",
-        help=f"Up to {settings.max_supporting_documents} files, e.g. financial model, cap table, IP filings.",
+        help=f"Up to {settings.max_supporting_documents} files: financial model, cap table, term sheet, "
+             "IP filings, customer contracts and similar diligence materials.",
     ) or []
 
     with st.expander("Options: company name, category and stage"):
